@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta | Nova Finance</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body>
+
+<div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- SIDEBAR -->
+
+    <aside class="w-full md:w-64 bg-white border-r border-gray-100 p-6 flex flex-col">
+
+        <a href="index.html" class="text-3xl font-extrabold text-primary mb-10">
+            nova.
+        </a>
+
+        <p class="text-xs text-gray-400 font-bold uppercase mb-4">
+            Menú principal
+        </p>
+
+        <nav class="space-y-2">
+
+            <a href="dashboard.html" class="sidebar-link active">
+                <span>▦</span>
+                Resumen
+            </a>
+
+            <a href="#cuentas" class="sidebar-link">
+                <span>▤</span>
+                Mis cuentas
+            </a>
+
+            <a href="#transferencias" class="sidebar-link">
+                <span>↗</span>
+                Transferencias
+            </a>
+
+            <a href="#movimientos" class="sidebar-link">
+                <span>◷</span>
+                Movimientos
+            </a>
+
+        </nav>
+
+        <p class="text-xs text-gray-400 font-bold uppercase mt-10 mb-4">
+            Configuración
+        </p>
+
+        <nav class="space-y-2">
+
+            <a href="#perfil" class="sidebar-link">
+                <span>♙</span>
+                Mi perfil
+            </a>
+
+            <a href="#seguridad" class="sidebar-link">
+                <span>♧</span>
+                Seguridad
+            </a>
+
+        </nav>
+
+        <div class="mt-auto pt-10">
+
+            <div class="bg-purple-50 p-4 rounded-xl">
+                <p class="text-sm font-bold text-primary">
+                    ¿Necesitas ayuda?
+                </p>
+
+                <p class="text-xs text-gray-500 mt-2">
+                    Estamos aquí para ayudarte.
+                </p>
+
+                <a href="mailto:soporte@nova.example"
+                   class="text-xs text-primary font-bold mt-3 inline-block">
+                    Contactar soporte →
+                </a>
+            </div>
+
+            <a href="login.html"
+               class="sidebar-link mt-5 text-red-500">
+                <span>⇥</span>
+                Cerrar sesión
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="flex-1 p-5 md:p-10 overflow-hidden">
+
+        <!-- HEADER -->
+
+        <header class="flex flex-col sm:flex-row justify-between sm:items-center gap-5 mb-10">
+
+            <div>
+                <p class="text-sm text-gray-400">
+                    Miércoles, 10 de diciembre
+                </p>
+
+                <h1 class="text-2xl font-bold mt-1">
+                    ¡Hola, Carlos! 👋
+                </h1>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Aquí tienes el resumen de tus finanzas.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <button type="button"
+                        aria-label="Notificaciones"
+                        class="w-11 h-11 rounded-xl bg-white border border-gray-100 flex items-center justify-center relative">
+                    ♧
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-purple-100 flex items-center justify-center text-primary font-bold">
+                        CR
+                    </div>
+
+                    <div>
+                        <p class="text-sm font-bold">Carlos Rodríguez</p>
+                        <p class="text-xs text-gray-400">Cliente Nova</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- SALDO Y ESTADÍSTICAS -->
+
+        <section class="grid lg:grid-cols-3 gap-6 mb-8">
+
+            <!-- Saldo principal -->
+
+            <div class="lg:col-span-2 bg-gradient-to-br from-purple-700 to-indigo-950 rounded-3xl p-8 text-white shadow-lg">
+
+                <div class="flex justify-between items-center">
+
+                    <p class="text-purple-200 text-sm">
+                        Saldo total disponible
+                    </p>
+
+                    <span class="text-purple-200 text-sm">
+                        ●●●● 4821
+                    </span>
+
+                </div>
+
+                <h2 class="text-4xl md:text-5xl font-bold mt-5">
+                    $ 8.450.000
+                </h2>
+
+                <p class="text-purple-200 text-xs mt-3">
+                    COP · Pesos colombianos
+                </p>
+
+                <div class="flex flex-wrap gap-3 mt-10">
+
+                    <a href="#transferencias"
+                       class="bg-white text-primary px-5 py-3 rounded-xl font-bold text-sm">
+                        ↗ Enviar dinero
+                    </a>
+
+                    <a href="#cuentas"
+                       class="bg-white/10 border border-white/20 px-5 py-3 rounded-xl font-semibold text-sm">
+                        Mis cuentas
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Ingresos y gastos -->
+
+            <div class="space-y-5">
+
+                <div class="card">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+                            <p class="text-gray-400 text-sm">
+                                Ingresos del mes
+                            </p>
+
+                            <h3 class="text-2xl font-bold text-gray-900 mt-2">
+                                $2.500.000
+                            </h3>
+                        </div>
+
+                        <div class="w-11 h-11 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl">
+                            ↗
+                        </div>
+
+                    </div>
+
+                    <p class="text-green-600 text-xs mt-3">
+                        +12.5% respecto al mes anterior
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="flex justify-between items-center">
+
+                        <div>
+                            <p class="text-gray-400 text-sm">
+                                Gastos del mes
+                            </p>
+
+                            <h3 class="text-2xl font-bold text-gray-900 mt-2">
+                                $850.000
+                            </h3>
+                        </div>
+
+                        <div class="w-11 h-11 bg-red-100 text-red-500 rounded-xl flex items-center justify-center text-xl">
+                            ↙
+                        </div>
+
+                    </div>
+
+                    <p class="text-red-500 text-xs mt-3">
+                        Total de gastos registrados
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUENTAS -->
+
+        <section id="cuentas" class="mb-10">
+
+            <div class="flex justify-between items-center mb-5">
+
+                <h2 class="text-xl font-bold">
+                    Mis cuentas
+                </h2>
+
+                <a href="#transferencias" class="text-primary text-sm font-semibold">
+                    Gestionar cuentas →
+                </a>
+
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5">
+
+                <div class="card">
+
+                    <div class="flex justify-between">
+                        <span class="text-gray-400 text-sm">Cuenta principal</span>
+                        <span class="text-primary">●</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-5">
+                        $5.800.000
+                    </h3>
+
+                    <p class="text-xs text-gray-400 mt-2">
+                        Cuenta de ahorros
+                    </p>
+
+                    <p class="text-xs text-gray-400 mt-4">
+                        •••• •••• 4821
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="flex justify-between">
+                        <span class="text-gray-400 text-sm">Cuenta secundaria</span>
+                        <span class="text-green-500">●</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-5">
+                        $2.000.000
+                    </h3>
+
+                    <p class="text-xs text-gray-400 mt-2">
+                        Cuenta de ahorros
+                    </p>
+
+                    <p class="text-xs text-gray-400 mt-4">
+                        •••• •••• 7291
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="flex justify-between">
+                        <span class="text-gray-400 text-sm">Cuenta de gastos</span>
+                        <span class="text-orange-500">●</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold mt-5">
+                        $650.000
+                    </h3>
+
+                    <p class="text-xs text-gray-400 mt-2">
+                        Cuenta de uso diario
+                    </p>
+
+                    <p class="text-xs text-gray-400 mt-4">
+                        •••• •••• 1932
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSFERENCIAS -->
+
+        <section id="transferencias" class="mb-10">
+
+            <div class="card">
+
+                <div class="mb-7">
+
+                    <h2 class="text-xl font-bold">
+                        Realizar transferencia
+                    </h2>
+
+                    <p class="text-sm text-gray-400 mt-2">
+                        Envía dinero de manera sencilla.
+                    </p>
+
+                </div>
+
+                <form action="#" method="get" class="grid md:grid-cols-2 gap-6">
+
+                    <div>
+
+                        <label class="block text-sm font-semibold mb-2">
+                            Cuenta de origen
+                        </label>
+
+                        <select name="cuenta_origen" class="input-field" required>
+
+                            <option value="">Selecciona una cuenta</option>
+
+                            <option value="4821">
+                                Cuenta principal - $5.800.000
+                            </option>
+
+                            <option value="7291">
+                                Cuenta secundaria - $2.000.000
+                            </option>
+
+                            <option value="1932">
+                                Cuenta de gastos - $650.000
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold mb-2">
+                            Tipo de transferencia
+                        </label>
+
+                        <select name="tipo" class="input-field" required>
+
+                            <option value="">Selecciona una opción</option>
+
+                            <option value="propia">
+                                Entre mis cuentas
+                            </option>
+
+                            <option value="tercero">
+                                A otra persona
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold mb-2">
+                            Número de cuenta destino
+                        </label>
+
+                        <input
+                            type="text"
+                            name="destino"
+                            class="input-field"
+                            placeholder="Número de cuenta"
+                            required>
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold mb-2">
+                            Nombre del destinatario
+                        </label>
+
+                        <input
+                            type="text"
+                            name="destinatario"
+                            class="input-field"
+                            placeholder="Nombre completo"
+                            required>
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold mb-2">
+                            Valor a transferir (COP)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="monto"
+                            class="input-field"
+                            placeholder="Ej. 150000"
+                            min="1"
+                            max="5800000"
+                            step="1"
+                            required>
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold mb-2">
+                            Descripción
+                        </label>
+
+                        <input
+                            type="text"
+                            name="descripcion"
+                            class="input-field"
+                            placeholder="Motivo de la transferencia"
+                            maxlength="100">
+
+                    </div>
+
+
+                    <div class="md:col-span-2">
+
+                        <div class="bg-purple-50 border border-purple-100 rounded-xl p-4">
+
+                            <p class="text-sm text-primary font-semibold">
+                                Información importante
+                            </p>
+
+                            <p class="text-xs text-gray-500 mt-2">
+                                Antes de realizar una transferencia, verifica
+                                los datos del destinatario y el valor de la operación.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="md:col-span-2 flex flex-col sm:flex-row justify-end gap-3">
+
+                        <button type="reset"
+                                class="px-6 py-3 rounded-xl border border-gray-200 font-semibold text-sm">
+                            Limpiar
+                        </button>
+
+                        <button type="submit" class="btn-primary">
+                            Continuar transferencia →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORIAL DE MOVIMIENTOS -->
+
+        <section id="movimientos" class="card">
+
+            <div class="flex flex-col md:flex-row justify-between md:items-center gap-5 mb-7">
+
+                <div>
+                    <h2 class="text-xl font-bold">
+                        Últimos movimientos
+                    </h2>
+
+                    <p class="text-sm text-gray-400 mt-1">
+                        Consulta tus operaciones recientes.
+                    </p>
+                </div>
+
+                <a href="#movimientos" class="text-primary text-sm font-semibold">
+                    Ver todos →
+                </a>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            <form action="#movimientos" method="get"
+                  class="grid sm:grid-cols-3 gap-3 mb-7">
+
+                <select name="tipo" class="input-field text-sm">
+                    <option value="">Todos los movimientos</option>
+                    <option value="ingreso">Ingresos</option>
+                    <option value="gasto">Gastos</option>
+                    <option value="transferencia">Transferencias</option>
+                </select>
+
+                <input
+                    type="date"
+                    name="fecha"
+                    class="input-field text-sm">
+
+                <button type="submit" class="btn-primary text-sm">
+                    Filtrar movimientos
+                </button>
+
+            </form>
+
+
+            <!-- TABLA -->
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left min-w-[650px]">
+
+                    <thead>
+
+                        <tr class="text-xs text-gray-400 border-b border-gray-100">
+
+                            <th class="pb-4 font-semibold">Movimiento</th>
+                            <th class="pb-4 font-semibold">Fecha</th>
+                            <th class="pb-4 font-semibold">Categoría</th>
+                            <th class="pb-4 font-semibold">Estado</th>
+                            <th class="pb-4 font-semibold text-right">Valor</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody class="text-sm">
+
+                        <tr class="border-b border-gray-100">
+
+                            <td class="py-5">
+                                <div class="flex items-center gap-3">
+
+                                    <div class="w-10 h-10 bg-green-100 text-green-600 rounded-xl flex items-center justify-center">
+                                        ↙
+                                    </div>
+
+                                    <div>
+                                        <p class="font-semibold">Pago de nómina</p>
+                                        <p class="text-xs text-gray-400">Empresa ABC</p>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td class="text-gray-500">10 Dic 2026</td>
+
+                            <td class="text-gray-500">Ingreso</td>
+
+                            <td>
+                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                    Completado
+                                </span>
+                            </td>
+
+                            <td class="text-right font-bold text-green-600">
+                                +$2.500.000
+                            </td>
+
+                        </tr>
+
+
+                        <tr class="border-b border-gray-100">
+
+                            <td class="py-5">
+                                <div class="flex items-center gap-3">
+
+                                    <div class="w-10 h-10 bg-red-100 text-red-500 rounded-xl flex items-center justify-center">
+                                        ↗
+                                    </div>
+
+                                    <div>
+                                        <p class="font-semibold">Compra supermercado</p>
+                                        <p class="text-xs text-gray-400">Supermercado</p>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td class="text-gray-500">09 Dic 2026</td>
+
+                            <td class="text-gray-500">Gasto</td>
+
+                            <td>
+                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                    Completado
+                                </span>
+                            </td>
+
+                            <td class="text-right font-bold text-red-500">
+                                -$185.000
+                            </td>
+
+                        </tr>
+
+
+                        <tr class="border-b border-gray-100">
+
+                            <td class="py-5">
+                                <div class="flex items-center gap-3">
+
+                                    <div class="w-10 h-10 bg-purple-100 text-primary rounded-xl flex items-center justify-center">
+                                        ↗
+                                    </div>
+
+                                    <div>
+                                        <p class="font-semibold">Transferencia enviada</p>
+                                        <p class="text-xs text-gray-400">María González</p>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td class="text-gray-500">08 Dic 2026</td>
+
+                            <td class="text-gray-500">Transferencia</td>
+
+                            <td>
+                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                    Completado
+                                </span>
+                            </td>
+
+                            <td class="text-right font-bold text-red-500">
+                                -$120.000
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="py-5">
+                                <div class="flex items-center gap-3">
+
+                                    <div class="w-10 h-10 bg-green-100 text-green-600 rounded-xl flex items-center justify-center">
+                                        ↙
+                                    </div>
+
+                                    <div>
+                                        <p class="font-semibold">Transferencia recibida</p>
+                                        <p class="text-xs text-gray-400">Juan Pérez</p>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td class="text-gray-500">07 Dic 2026</td>
+
+                            <td class="text-gray-500">Ingreso</td>
+
+                            <td>
+                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                    Completado
+                                </span>
+                            </td>
+
+                            <td class="text-right font-bold text-green-600">
+                                +$350.000
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="mt-10 text-center text-xs text-gray-400">
+            © 2026 Nova Finance. Todos los derechos reservados.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

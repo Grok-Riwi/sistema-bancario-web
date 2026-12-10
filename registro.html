@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | Nova Finance</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-5">
+
+    <main class="max-w-6xl w-full grid md:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-xl">
+
+        <!-- Panel visual -->
+
+        <section class="hidden md:flex flex-col justify-between bg-gradient-to-br from-purple-700 to-indigo-950 p-12 text-white">
+
+            <a href="index.html" class="text-3xl font-extrabold">
+                nova.
+            </a>
+
+            <div>
+                <span class="text-purple-200 text-sm font-semibold">
+                    EMPIEZA HOY
+                </span>
+
+                <h1 class="text-5xl font-bold leading-tight mt-4">
+                    Una nueva forma de manejar tu dinero.
+                </h1>
+
+                <p class="text-purple-200 mt-6 leading-relaxed">
+                    Crea tu cuenta y descubre una experiencia
+                    financiera más sencilla, clara y organizada.
+                </p>
+            </div>
+
+            <p class="text-purple-200 text-sm">
+                © 2026 Nova Finance
+            </p>
+
+        </section>
+
+        <!-- Formulario -->
+
+        <section class="p-8 md:p-12">
+
+            <a href="index.html" class="text-2xl font-extrabold text-primary md:hidden">
+                nova.
+            </a>
+
+            <div class="max-w-md mx-auto">
+
+                <h2 class="text-3xl font-bold mt-8 md:mt-0">
+                    Crea tu cuenta
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+                    Completa tus datos para comenzar.
+                </p>
+
+                <form action="login.html" method="get" class="mt-8 space-y-4">
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Nombre completo
+                        </label>
+
+                        <input
+                            type="text"
+                            name="nombre"
+                            class="input-field"
+                            placeholder="Tu nombre completo"
+                            autocomplete="name"
+                            required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="input-field"
+                            placeholder="correo@ejemplo.com"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Documento de identidad
+                        </label>
+
+                        <input
+                            type="text"
+                            name="documento"
+                            class="input-field"
+                            placeholder="Número de documento"
+                            required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Número de teléfono
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="telefono"
+                            class="input-field"
+                            placeholder="+57 300 000 0000"
+                            autocomplete="tel"
+                            required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="input-field"
+                            placeholder="Mínimo 8 caracteres"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Confirmar contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            name="confirmar_password"
+                            class="input-field"
+                            placeholder="Repite tu contraseña"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required>
+                    </div>
+
+                    <div class="flex items-start gap-3 pt-2">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            class="mt-1 accent-purple-600"
+                            required>
+
+                        <label for="terms" class="text-xs text-gray-500 leading-relaxed">
+                            Acepto los términos y condiciones y la política
+                            de tratamiento de datos personales.
+                        </label>
+
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full py-4">
+                        Crear mi cuenta
+                    </button>
+
+                </form>
+
+                <p class="text-sm text-center text-gray-500 mt-6">
+                    ¿Ya tienes una cuenta?
+
+                    <a href="login.html" class="text-primary font-bold">
+                        Inicia sesión
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

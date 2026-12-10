@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #6c35de;
+    --color-primary-dark: #5123b8;
+    --color-primary-light: #f2edff;
+    --color-background: #f8f7fb;
+    --color-text-main: #211b2e;
+    --color-text-muted: #85808f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    background-color: #f8f7fb;
+    color: #211b2e;
+}
+
+button,
+a,
+input {
+    transition: all .2s ease;
+}
+
+.btn-primary {
+    background: #6c35de;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-primary:hover {
+    background: #5123b8;
+}
+
+.input-field {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e7e3ed;
+    border-radius: 12px;
+    outline: none;
+    background: white;
+}
+
+.input-field:focus {
+    border-color: #6c35de;
+    box-shadow: 0 0 0 3px rgba(108, 53, 222, .10);
+}
+
+.card {
+    background: white;
+    border: 1px solid #efedf3;
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    color: #777181;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #f2edff;
+    color: #6c35de;
+}
+
+@media (max-width: 768px) {
+    .mobile-full {
+        width: 100%;
+    }
+}
