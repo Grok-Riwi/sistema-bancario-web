@@ -1,1 +1,16 @@
-{}
+{
+  "usuarios": [
+    {
+      "nombre": "Andres Rojas",
+      "documento": "1039678290",
+      "fechaNacimiento": "2004-01-09",
+      "email": "1andresrojas0@gmail.com",
+      "telefono": "3224698875",
+      "password": "noseasapo123",
+      "aceptaTerminos": true,
+      "creadoEn": "2026-12-11T21:40:55.072Z",
+      "id": "Z6bmvi8WslA"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
