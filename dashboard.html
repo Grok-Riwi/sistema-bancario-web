@@ -1,8 +1,25 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="ruta-protegida">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GROK-10: ruta privada. Oculta hasta confirmar la sesión. -->
+    <style>html.ruta-protegida { visibility: hidden; }</style>
+    <script type="module">
+        import { protegerRuta } from './js/routeGuard.js';
+
+        protegerRuta();
+    </script>
+
+    <!-- GROK-12: SweetAlert2 para confirmar el cierre de sesión. -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"
+            integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2"
+            crossorigin="anonymous"></script>
+
+    <!-- GROK-11: cierre de sesión. -->
+    <script type="module" src="js/logout.js"></script>
+
     <title>Mi cuenta | Nova Finance</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -85,6 +102,7 @@
             </div>
 
             <a href="login.html"
+               id="btn-logout"
                class="sidebar-link mt-5 text-red-500">
                 <span>⇥</span>
                 Cerrar sesión

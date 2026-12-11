@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GROK-10: si ya hay sesión, ir al dashboard. -->
+    <script type="module">
+        import { redirigirSiAutenticado } from './js/routeGuard.js';
+
+        redirigirSiAutenticado();
+    </script>
     <title>Crear cuenta | Nova Finance</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://cdn.tailwindcss.com"></script>
