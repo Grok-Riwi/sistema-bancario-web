@@ -3,6 +3,7 @@ const fecha = document.getElementById('fecha-nacimiento');
 const password = document.getElementById('password');
 const confirmar = document.getElementById('confirmar-password');
 
+const API_URL = 'http://localhost:3000/usuarios';
 const EDAD_MINIMA = 18;
 const dosDigitos = (n) => String(n).padStart(2, '0');
 const hoy = new Date();
@@ -55,6 +56,22 @@ function validarCampo(id) {
     return mensaje === '';
 }
 
+async function registrarUsuarioEnServidor(usuario) {
+    const respuesta = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(usuario)
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(`Error HTTP ${respuesta.status} al guardar el usuario.`);
+    }
+
+    return respuesta.json();
+}
+
 form.noValidate = true;
 
 Object.keys(reglas).forEach((id) => {
@@ -69,7 +86,7 @@ password.addEventListener('input', () => {
     if (confirmar.value) validarCampo('confirmar-password');
 });
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const invalidos = Object.keys(reglas).filter((id) => !validarCampo(id));
@@ -83,12 +100,44 @@ form.addEventListener('submit', (event) => {
         Swal.fire({
             icon: 'info',
             title: 'No es posible crear la cuenta',
-            text: 'Debes ser mayor de 18 años. Debes de acércarte a la oficina más cercana para recibir asesoría.',
+            text: 'Debes ser mayor de 18 años. Debes acercarte a la oficina más cercana para recibir asesoría.',
             confirmButtonText: 'Entendido',
             confirmButtonColor: '#6c35de'
         });
         return;
     }
 
-    window.location.href = form.getAttribute('action');
+    const nuevoUsuario = {
+        nombre: document.getElementById('nombre').value.trim(),
+        documento: document.getElementById('documento').value.trim(),
+        fechaNacimiento: fecha.value,
+        email: document.getElementById('email').value.trim().toLowerCase(),
+        telefono: document.getElementById('telefono').value.replace(/\s/g, ''),
+        password: password.value,
+        aceptaTerminos: terminos.checked,
+        creadoEn: new Date().toISOString()
+    };
+
+    const botonSubmit = form.querySelector('button[type="submit"]');
+    if (botonSubmit) botonSubmit.disabled = true;
+
+    try {
+        await registrarUsuarioEnServidor(nuevoUsuario);
+        window.location.href = form.getAttribute('action');
+    } catch (error) {
+        console.error(error);
+        if (botonSubmit) botonSubmit.disabled = false;
+
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                icon: 'error',
+                title: 'No se pudo completar el registro',
+                text: 'Verifica que JSON Server esté encendido y vuelve a intentarlo.',
+                confirmButtonText: 'Reintentar',
+                confirmButtonColor: '#6c35de'
+            });
+        } else {
+            alert('No se pudo guardar el usuario. Revisa que JSON Server esté corriendo.');
+        }
+    }
 });
