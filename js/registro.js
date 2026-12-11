@@ -7,22 +7,22 @@ const EDAD_MINIMA = 18;
 const dosDigitos = (n) => String(n).padStart(2, '0');
 const hoy = new Date();
 fecha.max = `${hoy.getFullYear()}-${dosDigitos(hoy.getMonth() + 1)}-${dosDigitos(hoy.getDate())}`;
- 
+
 function calcularEdad(fechaNacimiento) {
     const [anio, mes, dia] = fechaNacimiento.split('-').map(Number);
     const actual = new Date();
     let edad = actual.getFullYear() - anio;
     const mesActual = actual.getMonth() + 1;
- 
+
     if (mesActual < mes || (mesActual === mes && actual.getDate() < dia)) {
         edad--;
     }
- 
+
     return edad;
 }
- 
+
 const terminos = document.getElementById('terms');
- 
+
 const reglas = {
     nombre: (v) => /^\p{L}[\p{L}\p{M}' -]{2,}$/u.test(v.trim()) ? '' : 'Escribe tu nombre usando solo letras (mínimo 3).',
     documento: (v) => /^\d{6,10}$/.test(v) ? '' : 'El documento debe tener entre 6 y 10 números.',
@@ -33,14 +33,14 @@ const reglas = {
     'confirmar-password': (v) => v === password.value ? '' : 'Las contraseñas no coinciden.',
     terms: () => terminos.checked ? '' : 'Debes aceptar los términos y condiciones.'
 };
- 
+
 function validarCampo(id) {
     const campo = document.getElementById(id);
     const vacio = campo.value.trim() === '' && id !== 'terms';
     const mensaje = vacio ? 'Este campo es obligatorio.' : reglas[id](campo.value);
     const contenedor = id === 'terms' ? campo.parentElement : campo;
     let error = document.getElementById(`error-${id}`);
- 
+
     if (!error) {
         error = document.createElement('p');
         error.id = `error-${id}`;
@@ -48,15 +48,15 @@ function validarCampo(id) {
         contenedor.after(error);
         campo.setAttribute('aria-describedby', error.id);
     }
- 
+
     error.textContent = mensaje;
     campo.setAttribute('aria-invalid', String(mensaje !== ''));
     campo.style.borderColor = mensaje ? '#dc2626' : '';
     return mensaje === '';
 }
- 
+
 form.noValidate = true;
- 
+
 Object.keys(reglas).forEach((id) => {
     const campo = document.getElementById(id);
     campo.addEventListener(id === 'terms' ? 'change' : 'blur', () => validarCampo(id));
@@ -64,21 +64,35 @@ Object.keys(reglas).forEach((id) => {
         if (campo.getAttribute('aria-invalid') === 'true') validarCampo(id);
     });
 });
- 
+
 password.addEventListener('input', () => {
     if (confirmar.value) validarCampo('confirmar-password');
 });
- 
+
+const textoEdad = document.createElement('p');
+textoEdad.className = 'text-xs text-gray-500 mt-1';
+textoEdad.setAttribute('aria-live', 'polite');
+fecha.after(textoEdad);
+
+function mostrarEdad() {
+    const esValida = fecha.value >= fecha.min && fecha.value <= fecha.max;
+    const edad = esValida ? calcularEdad(fecha.value) : null;
+    textoEdad.textContent = esValida ? `Edad: ${edad} ${edad === 1 ? 'año' : 'años'}` : '';
+}
+
+fecha.addEventListener('input', mostrarEdad);
+mostrarEdad();
+
 form.addEventListener('submit', (event) => {
     event.preventDefault();
- 
+
     const invalidos = Object.keys(reglas).filter((id) => !validarCampo(id));
- 
+
     if (invalidos.length > 0) {
         document.getElementById(invalidos[0]).focus();
         return;
     }
- 
+
     if (calcularEdad(fecha.value) < EDAD_MINIMA) {
         Swal.fire({
             icon: 'info',
@@ -89,7 +103,6 @@ form.addEventListener('submit', (event) => {
         });
         return;
     }
- 
+
     window.location.href = form.getAttribute('action');
 });
- 
