@@ -1,3 +1,5 @@
+import { guardarSesion } from './session.js';
+
 const form = document.getElementById('form-login');
 const email = document.getElementById('email');
 const password = document.getElementById('password');
@@ -134,7 +136,18 @@ form.addEventListener('submit', async (event) => {
             localStorage.removeItem(CLAVE_CORREO);
         }
 
-        window.location.href = form.getAttribute('action');
+        const sesionGuardada = guardarSesion({
+            id: resultado.usuario.id,
+            nombre: resultado.usuario.nombre,
+            email: resultado.usuario.email
+        });
+
+        if (!sesionGuardada) {
+            mostrarAlertaLogin('No pudimos iniciar tu sesión en este navegador. Revisa que permita guardar datos del sitio.');
+            return;
+        }
+
+        window.location.replace(form.getAttribute('action'));
     } catch (error) {
         console.error('Error al verificar credenciales:', error);
         mostrarAlertaLogin('No pudimos conectarnos con el servidor. Verifica que JSON Server esté activo.');
