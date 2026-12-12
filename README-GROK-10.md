@@ -60,7 +60,7 @@ Se construyó sobre `session.js`, sin tocar ese módulo. Los cambios en el HTML 
 
     <style>html.ruta-protegida { visibility: hidden; }</style>
     <script type="module">
-        import { protegerRuta } from './js/routeGuard.js';
+        import { protegerRuta } from '../js/routeGuard.js';
         import { cerrarSesionStorage } from './js/session.js';
 
         protegerRuta();
@@ -88,7 +88,7 @@ Este patrón reemplaza el ejemplo de dashboard de `README-GROK-9.md`.
 
 ```html
 <script type="module">
-    import { redirigirSiAutenticado } from './js/routeGuard.js';
+    import { redirigirSiAutenticado } from '../js/routeGuard.js';
 
     redirigirSiAutenticado();
 </script>

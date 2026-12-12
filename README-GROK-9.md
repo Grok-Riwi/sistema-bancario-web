@@ -93,7 +93,7 @@ sesion.estaAutenticado();            // false
 
 ### Importarlo desde otro módulo
 
-Los siguientes son ejemplos para cuando se conecte el HTML; todavía no están aplicados. Cada script se carga con `<script type="module" src="js/archivo.js"></script>`.
+Los siguientes son ejemplos para cuando se conecte el HTML; todavía no están aplicados. Cada script se carga con `<script type="module" src="../js/archivo.js"></script>`.
 
 **Login** (`js/login.js`):
 
