@@ -6,12 +6,12 @@
 
     <!-- GROK-10: si ya hay sesión, ir al dashboard. -->
     <script type="module">
-        import { redirigirSiAutenticado } from './js/routeGuard.js';
+        import { redirigirSiAutenticado } from '../js/routeGuard.js';
 
         redirigirSiAutenticado();
     </script>
     <title>Crear cuenta | Nova Finance</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css">
     <script src="https://cdn.tailwindcss.com"></script>
  
 </head>
@@ -23,7 +23,7 @@
  
         <section class="hidden md:flex flex-col justify-between bg-gradient-to-br from-purple-700 to-indigo-950 p-12 text-white">
  
-            <a href="index.html" class="text-3xl font-extrabold">
+            <a href="../index.html" class="text-3xl font-extrabold">
                 nova.
             </a>
  
@@ -51,7 +51,7 @@
  
         <section class="p-8 md:p-12">
  
-            <a href="index.html" class="text-2xl font-extrabold text-primary md:hidden">
+            <a href="../index.html" class="text-2xl font-extrabold text-primary md:hidden">
                 nova.
             </a>
  
@@ -208,7 +208,7 @@
     </main>
  
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
-    <script src="js/registro.js"></script>
+    <script src="../js/registro.js"></script>
  
 </body>
 </html>

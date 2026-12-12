@@ -10,7 +10,7 @@ En el `<head>` de cada página con botón de cierre, **antes** de `logout.js`:
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"
         integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2"
         crossorigin="anonymous"></script>
-<script type="module" src="js/logout.js"></script>
+<script type="module" src="../js/logout.js"></script>
 ```
 
 - `sweetalert2.all.min.js` incluye JavaScript y CSS.

@@ -53,7 +53,7 @@ Se reutilizó `session.js` sin modificarlo. En `dashboard.html`:
 
 1. Se agregó en el `<head>`:
    ```html
-   <script type="module" src="js/logout.js"></script>
+   <script type="module" src="../js/logout.js"></script>
    ```
 2. Al enlace "Cerrar sesión" se le puso `id="btn-logout"` (reemplaza a `data-cerrar-sesion`). Conserva su `href`.
 3. Se quitó el código provisional de GROK-10 que borraba la sesión dentro del HTML. Esto actualiza el ejemplo de `README-GROK-10.md`.
