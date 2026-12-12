@@ -4,21 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    
-    <style>html.ruta-protegida { visibility: hidden; }</style>
+    <!-- GROK-10: ruta privada. Oculta hasta confirmar la sesión. -->
+    <style>
+        html { scroll-behavior: smooth; }
+        html.ruta-protegida { visibility: hidden; }
+    </style>
     <script type="module">
         import { protegerRuta } from './js/routeGuard.js';
 
         protegerRuta();
     </script>
 
-    
+    <!-- GROK-12: SweetAlert2 para confirmar el cierre de sesión. -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"
             integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2"
             crossorigin="anonymous"></script>
 
+    <!-- GROK-11: cierre de sesión. -->
     <script type="module" src="js/logout.js"></script>
-    <script type="module" src="js/dashboard.js"></script>
 
     <title>Mi cuenta | Nova Finance</title>
     <link rel="stylesheet" href="css/styles.css">
@@ -30,7 +33,7 @@
 
 <div class="min-h-screen flex flex-col md:flex-row">
 
-    
+    <!-- SIDEBAR -->
 
     <aside class="w-full md:w-64 bg-white border-r border-gray-100 p-6 flex flex-col">
 
@@ -113,11 +116,11 @@
     </aside>
 
 
-    
+    <!-- CONTENIDO PRINCIPAL -->
 
     <main class="flex-1 p-5 md:p-10 overflow-hidden">
 
-        
+        <!-- HEADER -->
 
         <header class="flex flex-col sm:flex-row justify-between sm:items-center gap-5 mb-10">
 
@@ -126,8 +129,8 @@
                     Miércoles, 10 de diciembre
                 </p>
 
-                <h1 id="saludo-usuario" class="text-2xl font-bold mt-1">
-                    ¡Hola! 👋
+                <h1 class="text-2xl font-bold mt-1">
+                    ¡Hola, Carlos! 👋
                 </h1>
 
                 <p class="text-sm text-gray-500 mt-1">
@@ -160,11 +163,11 @@
         </header>
 
 
-        
+        <!-- SALDO Y ESTADÍSTICAS -->
 
         <section class="grid lg:grid-cols-3 gap-6 mb-8">
 
-            
+            <!-- Saldo principal -->
 
             <div class="lg:col-span-2 bg-gradient-to-br from-purple-700 to-indigo-950 rounded-3xl p-8 text-white shadow-lg">
 
@@ -191,12 +194,14 @@
                 <div class="flex flex-wrap gap-3 mt-10">
 
                     <a href="#transferencias"
-                       class="bg-white text-primary px-5 py-3 rounded-xl font-bold text-sm">
+                       id="btn-acceso-rapido-transferencias"
+                       aria-label="Ir al módulo de transferencias"
+                       class="bg-white text-primary px-5 py-3 rounded-xl font-bold text-sm hover:bg-purple-50 transition">
                         ↗ Enviar dinero
                     </a>
 
                     <a href="#cuentas"
-                       class="bg-white/10 border border-white/20 px-5 py-3 rounded-xl font-semibold text-sm">
+                       class="bg-white/10 border border-white/20 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/20 transition">
                         Mis cuentas
                     </a>
 
@@ -205,7 +210,7 @@
             </div>
 
 
-            
+            <!-- Ingresos y gastos -->
 
             <div class="space-y-5">
 
@@ -267,7 +272,7 @@
         </section>
 
 
-        
+        <!-- CUENTAS -->
 
         <section id="cuentas" class="mb-10">
 
@@ -355,7 +360,7 @@
         </section>
 
 
-        
+        <!-- TRANSFERENCIAS -->
 
         <section id="transferencias" class="mb-10">
 
@@ -530,7 +535,7 @@
         </section>
 
 
-        
+        <!-- HISTORIAL DE MOVIMIENTOS -->
 
         <section id="movimientos" class="card">
 
@@ -553,7 +558,7 @@
             </div>
 
 
-            
+            <!-- FILTROS -->
 
             <form action="#movimientos" method="get"
                   class="grid sm:grid-cols-3 gap-3 mb-7">
@@ -577,7 +582,7 @@
             </form>
 
 
-            
+            <!-- TABLA -->
 
             <div class="overflow-x-auto">
 
@@ -743,7 +748,7 @@
         </section>
 
 
-        
+        <!-- FOOTER -->
 
         <footer class="mt-10 text-center text-xs text-gray-400">
             © 2026 Nova Finance. Todos los derechos reservados.
