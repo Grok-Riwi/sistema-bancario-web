@@ -2,12 +2,14 @@ const form = document.getElementById('form-registro');
 const fecha = document.getElementById('fecha-nacimiento');
 const password = document.getElementById('password');
 const confirmar = document.getElementById('confirmar-password');
-
-const API_URL = 'http://localhost:3000/usuarios';
+ 
 const EDAD_MINIMA = 18;
 const dosDigitos = (n) => String(n).padStart(2, '0');
 const hoy = new Date();
 fecha.max = `${hoy.getFullYear()}-${dosDigitos(hoy.getMonth() + 1)}-${dosDigitos(hoy.getDate())}`;
+if (!fecha.min) {
+    fecha.min = `${hoy.getFullYear() - 120}-01-01`;
+}
 
 function calcularEdad(fechaNacimiento) {
     const [anio, mes, dia] = fechaNacimiento.split('-').map(Number);
@@ -56,22 +58,6 @@ function validarCampo(id) {
     return mensaje === '';
 }
 
-async function registrarUsuarioEnServidor(usuario) {
-    const respuesta = await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(usuario)
-    });
-
-    if (!respuesta.ok) {
-        throw new Error(`Error HTTP ${respuesta.status} al guardar el usuario.`);
-    }
-
-    return respuesta.json();
-}
-
 form.noValidate = true;
 
 Object.keys(reglas).forEach((id) => {
@@ -86,7 +72,21 @@ password.addEventListener('input', () => {
     if (confirmar.value) validarCampo('confirmar-password');
 });
 
-form.addEventListener('submit', async (event) => {
+const textoEdad = document.createElement('p');
+textoEdad.className = 'text-xs text-gray-500 mt-1';
+textoEdad.setAttribute('aria-live', 'polite');
+fecha.after(textoEdad);
+
+function mostrarEdad() {
+    const esValida = fecha.value >= fecha.min && fecha.value <= fecha.max;
+    const edad = esValida ? calcularEdad(fecha.value) : null;
+    textoEdad.textContent = esValida ? `Edad: ${edad} ${edad === 1 ? 'año' : 'años'}` : '';
+}
+
+fecha.addEventListener('input', mostrarEdad);
+mostrarEdad();
+
+form.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const invalidos = Object.keys(reglas).filter((id) => !validarCampo(id));
@@ -100,44 +100,52 @@ form.addEventListener('submit', async (event) => {
         Swal.fire({
             icon: 'info',
             title: 'No es posible crear la cuenta',
-            text: 'Debes ser mayor de 18 años. Debes acercarte a la oficina más cercana para recibir asesoría.',
+            text: 'Debes ser mayor de 18 años. Acércate a la oficina más cercana para recibir asesoría.',
             confirmButtonText: 'Entendido',
             confirmButtonColor: '#6c35de'
         });
         return;
     }
 
+    const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+    const emailIngresado = document.getElementById('email').value.trim().toLowerCase();
+    const docIngresado = document.getElementById('documento').value.trim();
+
+    if (usuarios.some((u) => u.email === emailIngresado || u.documento === docIngresado)) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Usuario ya registrado',
+            text: 'El correo electrónico o documento ya tiene una cuenta activa.',
+            confirmButtonColor: '#6c35de'
+        });
+        return;
+    }
+
     const nuevoUsuario = {
+        id: Date.now(),
         nombre: document.getElementById('nombre').value.trim(),
-        documento: document.getElementById('documento').value.trim(),
+        documento: docIngresado,
         fechaNacimiento: fecha.value,
-        email: document.getElementById('email').value.trim().toLowerCase(),
-        telefono: document.getElementById('telefono').value.replace(/\s/g, ''),
+        email: emailIngresado,
+        telefono: document.getElementById('telefono').value.trim(),
         password: password.value,
-        aceptaTerminos: terminos.checked,
-        creadoEn: new Date().toISOString()
+        cuentas: [
+            { tipo: 'Cuenta principal', nombre: 'Cuenta de ahorros', numero: '4821', saldo: 1000000 },
+            { tipo: 'Cuenta secundaria', nombre: 'Cuenta de ahorros', numero: '7291', saldo: 0 },
+            { tipo: 'Cuenta de gastos', nombre: 'Cuenta de uso diario', numero: '1932', saldo: 0 }
+        ],
+        movimientos: []
     };
 
-    const botonSubmit = form.querySelector('button[type="submit"]');
-    if (botonSubmit) botonSubmit.disabled = true;
+    usuarios.push(nuevoUsuario);
+    localStorage.setItem('usuarios', JSON.stringify(usuarios));
 
-    try {
-        await registrarUsuarioEnServidor(nuevoUsuario);
-        window.location.href = form.getAttribute('action');
-    } catch (error) {
-        console.error(error);
-        if (botonSubmit) botonSubmit.disabled = false;
-
-        if (typeof Swal !== 'undefined') {
-            Swal.fire({
-                icon: 'error',
-                title: 'No se pudo completar el registro',
-                text: 'Verifica que JSON Server esté encendido y vuelve a intentarlo.',
-                confirmButtonText: 'Reintentar',
-                confirmButtonColor: '#6c35de'
-            });
-        } else {
-            alert('No se pudo guardar el usuario. Revisa que JSON Server esté corriendo.');
-        }
-    }
+    Swal.fire({
+        icon: 'success',
+        title: '¡Cuenta creada!',
+        text: 'Ahora puedes iniciar sesión con tus datos.',
+        confirmButtonColor: '#6c35de'
+    }).then(() => {
+        window.location.href = form.getAttribute('action') || 'login.html';
+    });
 });

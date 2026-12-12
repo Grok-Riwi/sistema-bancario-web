@@ -13,7 +13,7 @@
 
 <div class="min-h-screen flex flex-col md:flex-row">
 
-    <!-- SIDEBAR -->
+    
 
     <aside class="w-full md:w-64 bg-white border-r border-gray-100 p-6 flex flex-col">
 
@@ -95,11 +95,11 @@
     </aside>
 
 
-    <!-- CONTENIDO PRINCIPAL -->
+    
 
     <main class="flex-1 p-5 md:p-10 overflow-hidden">
 
-        <!-- HEADER -->
+        
 
         <header class="flex flex-col sm:flex-row justify-between sm:items-center gap-5 mb-10">
 
@@ -142,11 +142,11 @@
         </header>
 
 
-        <!-- SALDO Y ESTADÍSTICAS -->
+        
 
         <section class="grid lg:grid-cols-3 gap-6 mb-8">
 
-            <!-- Saldo principal -->
+            
 
             <div class="lg:col-span-2 bg-gradient-to-br from-purple-700 to-indigo-950 rounded-3xl p-8 text-white shadow-lg">
 
@@ -187,7 +187,7 @@
             </div>
 
 
-            <!-- Ingresos y gastos -->
+            
 
             <div class="space-y-5">
 
@@ -249,7 +249,7 @@
         </section>
 
 
-        <!-- CUENTAS -->
+        
 
         <section id="cuentas" class="mb-10">
 
@@ -265,79 +265,68 @@
 
             </div>
 
-            <div class="grid md:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
 
-                <div class="card">
-
-                    <div class="flex justify-between">
-                        <span class="text-gray-400 text-sm">Cuenta principal</span>
-                        <span class="text-primary">●</span>
+                <article class="card account-card" aria-label="Cuenta principal de ahorros">
+                    <div class="account-card__top">
+                        <div>
+                            <p class="account-card__eyebrow">Cuenta principal</p>
+                            <h3 class="account-card__type">Cuenta de ahorros</h3>
+                        </div>
+                        <span class="account-card__icon account-card__icon--primary" aria-hidden="true">▤</span>
                     </div>
 
-                    <h3 class="text-2xl font-bold mt-5">
-                        $5.800.000
-                    </h3>
+                    <p class="account-card__label">Saldo disponible</p>
+                    <p class="account-card__balance">$ 5.800.000 <span>COP</span></p>
 
-                    <p class="text-xs text-gray-400 mt-2">
-                        Cuenta de ahorros
-                    </p>
+                    <div class="account-card__number">
+                        <span>Número de cuenta</span>
+                        <strong aria-label="Cuenta enmascarada terminada en 4821">•••• •••• 4821</strong>
+                    </div>
+                </article>
 
-                    <p class="text-xs text-gray-400 mt-4">
-                        •••• •••• 4821
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="flex justify-between">
-                        <span class="text-gray-400 text-sm">Cuenta secundaria</span>
-                        <span class="text-green-500">●</span>
+                <article class="card account-card" aria-label="Cuenta secundaria de ahorros">
+                    <div class="account-card__top">
+                        <div>
+                            <p class="account-card__eyebrow">Cuenta secundaria</p>
+                            <h3 class="account-card__type">Cuenta de ahorros</h3>
+                        </div>
+                        <span class="account-card__icon account-card__icon--green" aria-hidden="true">▤</span>
                     </div>
 
-                    <h3 class="text-2xl font-bold mt-5">
-                        $2.000.000
-                    </h3>
+                    <p class="account-card__label">Saldo disponible</p>
+                    <p class="account-card__balance">$ 2.000.000 <span>COP</span></p>
 
-                    <p class="text-xs text-gray-400 mt-2">
-                        Cuenta de ahorros
-                    </p>
+                    <div class="account-card__number">
+                        <span>Número de cuenta</span>
+                        <strong aria-label="Cuenta enmascarada terminada en 7291">•••• •••• 7291</strong>
+                    </div>
+                </article>
 
-                    <p class="text-xs text-gray-400 mt-4">
-                        •••• •••• 7291
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="flex justify-between">
-                        <span class="text-gray-400 text-sm">Cuenta de gastos</span>
-                        <span class="text-orange-500">●</span>
+                <article class="card account-card" aria-label="Cuenta de gastos de uso diario">
+                    <div class="account-card__top">
+                        <div>
+                            <p class="account-card__eyebrow">Cuenta de gastos</p>
+                            <h3 class="account-card__type">Cuenta de uso diario</h3>
+                        </div>
+                        <span class="account-card__icon account-card__icon--orange" aria-hidden="true">▤</span>
                     </div>
 
-                    <h3 class="text-2xl font-bold mt-5">
-                        $650.000
-                    </h3>
+                    <p class="account-card__label">Saldo disponible</p>
+                    <p class="account-card__balance">$ 650.000 <span>COP</span></p>
 
-                    <p class="text-xs text-gray-400 mt-2">
-                        Cuenta de uso diario
-                    </p>
-
-                    <p class="text-xs text-gray-400 mt-4">
-                        •••• •••• 1932
-                    </p>
-
-                </div>
+                    <div class="account-card__number">
+                        <span>Número de cuenta</span>
+                        <strong aria-label="Cuenta enmascarada terminada en 1932">•••• •••• 1932</strong>
+                    </div>
+                </article>
 
             </div>
 
         </section>
 
 
-        <!-- TRANSFERENCIAS -->
+        
 
         <section id="transferencias" class="mb-10">
 
@@ -512,7 +501,7 @@
         </section>
 
 
-        <!-- HISTORIAL DE MOVIMIENTOS -->
+        
 
         <section id="movimientos" class="card">
 
@@ -535,7 +524,7 @@
             </div>
 
 
-            <!-- FILTROS -->
+            
 
             <form action="#movimientos" method="get"
                   class="grid sm:grid-cols-3 gap-3 mb-7">
@@ -559,7 +548,7 @@
             </form>
 
 
-            <!-- TABLA -->
+            
 
             <div class="overflow-x-auto">
 
@@ -725,7 +714,7 @@
         </section>
 
 
-        <!-- FOOTER -->
+        
 
         <footer class="mt-10 text-center text-xs text-gray-400">
             © 2026 Nova Finance. Todos los derechos reservados.
