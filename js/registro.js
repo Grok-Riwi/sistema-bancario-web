@@ -86,6 +86,7 @@ function mostrarEdad() {
 fecha.addEventListener('input', mostrarEdad);
 mostrarEdad();
 
+form.addEventListener('submit', async (event) => {
 form.addEventListener('submit', (event) => {
     event.preventDefault();
 
