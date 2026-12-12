@@ -6,14 +6,14 @@
     <title>Iniciar sesión | Nova Finance</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
 </head>
 
 <body class="min-h-screen flex items-center justify-center p-5">
 
     <main class="max-w-6xl w-full grid md:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-xl min-h-[650px]">
 
-        <!-- Panel izquierdo -->
+        
 
         <section class="hidden md:flex flex-col justify-between bg-gradient-to-br from-purple-700 to-indigo-950 p-12 text-white">
 
@@ -38,7 +38,8 @@
 
         </section>
 
-        <!-- Panel derecho -->
+        
+
         <section class="flex flex-col justify-center p-8 md:p-16">
 
             <a href="index.html" class="text-2xl font-extrabold text-primary mb-12 md:hidden">
@@ -55,16 +56,15 @@
                     Ingresa tus datos para acceder a tu cuenta.
                 </p>
 
-                <form id="form-login" action="dashboard.html" method="get" class="mt-9 space-y-6">
+                <form action="dashboard.html" method="get" class="mt-9 space-y-6">
 
                     <div>
-                        <label for="email" class="block text-sm font-semibold mb-2">
+                        <label class="block text-sm font-semibold mb-2">
                             Correo electrónico
                         </label>
 
                         <input
                             type="email"
-                            id="email"
                             name="email"
                             placeholder="correo@ejemplo.com"
                             class="input-field"
@@ -74,7 +74,7 @@
 
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label for="password" class="text-sm font-semibold">
+                            <label class="text-sm font-semibold">
                                 Contraseña
                             </label>
 
@@ -85,7 +85,6 @@
 
                         <input
                             type="password"
-                            id="password"
                             name="password"
                             placeholder="Ingresa tu contraseña"
                             class="input-field"
@@ -129,7 +128,5 @@
 
     </main>
 
-    <script src="js/login.js"></script>
 </body>
-
 </html>
