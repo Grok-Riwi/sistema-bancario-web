@@ -87,6 +87,21 @@ password.addEventListener('input', () => {
 });
 
 form.addEventListener('submit', async (event) => {
+const textoEdad = document.createElement('p');
+textoEdad.className = 'text-xs text-gray-500 mt-1';
+textoEdad.setAttribute('aria-live', 'polite');
+fecha.after(textoEdad);
+
+function mostrarEdad() {
+    const esValida = fecha.value >= fecha.min && fecha.value <= fecha.max;
+    const edad = esValida ? calcularEdad(fecha.value) : null;
+    textoEdad.textContent = esValida ? `Edad: ${edad} ${edad === 1 ? 'año' : 'años'}` : '';
+}
+
+fecha.addEventListener('input', mostrarEdad);
+mostrarEdad();
+
+form.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const invalidos = Object.keys(reglas).filter((id) => !validarCampo(id));
@@ -140,4 +155,5 @@ form.addEventListener('submit', async (event) => {
             alert('No se pudo guardar el usuario. Revisa que JSON Server esté corriendo.');
         }
     }
+    window.location.href = form.getAttribute('action');
 });
