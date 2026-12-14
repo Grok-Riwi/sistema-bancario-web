@@ -11,8 +11,8 @@ import { estaAutenticado } from './session.js';
 
 // Se resuelven desde la ubicación de este archivo (js/), así funcionan
 // aunque el proyecto esté publicado en una subcarpeta.
-const RUTA_LOGIN = new URL('../login.html', import.meta.url).href;
-const RUTA_PRIVADA = new URL('../dashboard.html', import.meta.url).href;
+const RUTA_LOGIN = new URL('../pages/login.html', import.meta.url).href;
+const RUTA_PRIVADA = new URL('../pages/dashboard.html', import.meta.url).href;
 
 const CLASE_OCULTA = 'ruta-protegida';
 
