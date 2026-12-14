@@ -12,5 +12,56 @@
       "id": "Z6bmvi8WslA"
     }
   ],
+  "movimientos": [
+    {
+      "id": "1",
+      "usuarioId": "Z6bmvi8WslA",
+      "descripcion": "Transferencia recibida",
+      "fecha": "2026-12-11T15:30:00",
+      "tipo": "ingreso",
+      "valor": 500000
+    },
+    {
+      "id": "2",
+      "usuarioId": "Z6bmvi8WslA",
+      "descripcion": "Pago de servicios",
+      "fecha": "2026-12-10T12:20:00",
+      "tipo": "egreso",
+      "valor": 120000
+    },
+    {
+      "id": "3",
+      "usuarioId": "Z6bmvi8WslA",
+      "descripcion": "Consignación bancaria",
+      "fecha": "2026-12-09T10:15:00",
+      "tipo": "ingreso",
+      "valor": 800000
+    },
+    {
+      "id": "4",
+      "usuarioId": "Z6bmvi8WslA",
+      "descripcion": "Compra en supermercado",
+      "fecha": "2026-12-08T16:40:00",
+      "tipo": "egreso",
+      "valor": 95000
+    },
+    {
+      "id": "5",
+      "usuarioId": "Z6bmvi8WslA",
+      "descripcion": "Retiro en cajero",
+      "fecha": "2026-12-07T09:00:00",
+      "tipo": "egreso",
+      "valor": 200000
+    },
+    {
+      "id": "6",
+      "usuarioId": "Z6bmvi8WslA",
+      "descripcion": "Transferencia enviada",
+      "fecha": "2026-12-06T14:30:00",
+      "tipo": "egreso",
+      "valor": 50000
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
+
