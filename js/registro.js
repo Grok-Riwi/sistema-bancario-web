@@ -2,7 +2,7 @@ const form = document.getElementById('form-registro');
 const fecha = document.getElementById('fecha-nacimiento');
 const password = document.getElementById('password');
 const confirmar = document.getElementById('confirmar-password');
- 
+
 const EDAD_MINIMA = 18;
 const dosDigitos = (n) => String(n).padStart(2, '0');
 const hoy = new Date();
@@ -86,7 +86,7 @@ function mostrarEdad() {
 fecha.addEventListener('input', mostrarEdad);
 mostrarEdad();
 
-form.addEventListener('submit', async (event) => {
+
 form.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -112,7 +112,7 @@ form.addEventListener('submit', (event) => {
     const emailIngresado = document.getElementById('email').value.trim().toLowerCase();
     const docIngresado = document.getElementById('documento').value.trim();
 
-    if (usuarios.some((u) => u.email === emailIngresado || u.documento === docIngresado)) {
+    if (usuarios.some((u) => (u.email || '').trim().toLowerCase() === emailIngresado || u.documento === docIngresado)) {
         Swal.fire({
             icon: 'error',
             title: 'Usuario ya registrado',
