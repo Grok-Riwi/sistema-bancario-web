@@ -80,7 +80,7 @@ function formatearFecha(fecha) {
 /**
  * Muestra los movimientos en pantalla.
  */
-async function mostrarMovimientos() {
+export async function mostrarMovimientos() {
 
     if (!contenedorMovimientos) {
         console.error('No se encontró el contenedor de movimientos.');
@@ -114,7 +114,8 @@ async function mostrarMovimientos() {
         // Generar HTML de los movimientos
         contenedorMovimientos.innerHTML = movimientos.map(movimiento => {
 
-            const esIngreso = movimiento.tipo.toLowerCase() === 'ingreso';
+            const tipoNormalizado = String(movimiento.tipo || '').toLowerCase();
+            const esIngreso = tipoNormalizado === 'ingreso';
 
             return `
 

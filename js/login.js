@@ -4,7 +4,7 @@ const form = document.getElementById('form-login');
 const email = document.getElementById('email');
 const password = document.getElementById('password');
 const remember = document.getElementById('remember');
-const botonSubmit = form.querySelector('button[type="submit"]');
+const botonSubmit = form ? form.querySelector('button[type="submit"]') : null;
 
 const API_USUARIOS = 'http://localhost:3000/usuarios';
 const CLAVE_CORREO = 'nova_login_email';
@@ -16,6 +16,8 @@ const reglas = {
 };
 
 function mostrarAlertaLogin(mensaje) {
+    if (!form || !botonSubmit) return;
+
     let alerta = document.getElementById('alerta-login');
 
     if (!alerta) {
@@ -40,6 +42,8 @@ function ocultarAlertaLogin() {
 
 function validarCampo(id) {
     const campo = document.getElementById(id);
+    if (!campo) return false;
+
     const vacio = campo.value.trim() === '';
     const mensaje = vacio ? 'Este campo es obligatorio.' : reglas[id](campo.value);
     let error = document.getElementById(`error-${id}`);
@@ -83,76 +87,82 @@ async function verificarCredenciales(correoIngresado, passwordIngresada) {
     return { ok: true, usuario: usuarioPorCorreo };
 }
 
-const correoGuardado = localStorage.getItem(CLAVE_CORREO);
-if (correoGuardado) {
-    email.value = correoGuardado;
-    remember.checked = true;
-}
-
-form.noValidate = true;
-
-Object.keys(reglas).forEach((id) => {
-    const campo = document.getElementById(id);
-    campo.addEventListener('blur', () => validarCampo(id));
-    campo.addEventListener('input', () => {
-        ocultarAlertaLogin();
-        if (campo.getAttribute('aria-invalid') === 'true') validarCampo(id);
-    });
-});
-
-form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    ocultarAlertaLogin();
-
-    const invalidos = Object.keys(reglas).filter((id) => !validarCampo(id));
-
-    if (invalidos.length > 0) {
-        document.getElementById(invalidos[0]).focus();
-        return;
+if (form && email && password && botonSubmit) {
+    const correoGuardado = localStorage.getItem(CLAVE_CORREO);
+    if (correoGuardado) {
+        email.value = correoGuardado;
+        if (remember) remember.checked = true;
     }
 
-    const textoOriginalBoton = botonSubmit.textContent;
-    botonSubmit.disabled = true;
-    botonSubmit.textContent = 'Verificando...';
+    form.noValidate = true;
 
-    try {
-        const resultado = await verificarCredenciales(email.value, password.value);
+    Object.keys(reglas).forEach((id) => {
+        const campo = document.getElementById(id);
+        if (!campo) return;
 
-        if (!resultado.ok) {
-            if (resultado.motivo === 'correo_no_existe') {
-                mostrarAlertaLogin('No encontramos ninguna cuenta registrada con este correo electrónico.');
-                email.focus();
-            } else {
-                mostrarAlertaLogin('La contraseña ingresada es incorrecta. Inténtalo de nuevo.');
-                password.value = '';
-                password.focus();
-            }
-            return;
-        }
-
-        if (remember.checked) {
-            localStorage.setItem(CLAVE_CORREO, email.value.trim());
-        } else {
-            localStorage.removeItem(CLAVE_CORREO);
-        }
-
-        const sesionGuardada = guardarSesion({
-            id: resultado.usuario.id,
-            nombre: resultado.usuario.nombre,
-            email: resultado.usuario.email
+        campo.addEventListener('blur', () => validarCampo(id));
+        campo.addEventListener('input', () => {
+            ocultarAlertaLogin();
+            if (campo.getAttribute('aria-invalid') === 'true') validarCampo(id);
         });
+    });
 
-        if (!sesionGuardada) {
-            mostrarAlertaLogin('No pudimos iniciar tu sesión en este navegador. Revisa que permita guardar datos del sitio.');
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        ocultarAlertaLogin();
+
+        const invalidos = Object.keys(reglas).filter((id) => !validarCampo(id));
+
+        if (invalidos.length > 0) {
+            const primerInvalido = document.getElementById(invalidos[0]);
+            if (primerInvalido) primerInvalido.focus();
             return;
         }
 
-        window.location.replace(form.getAttribute('action'));
-    } catch (error) {
-        console.error('Error al verificar credenciales:', error);
-        mostrarAlertaLogin('No pudimos conectarnos con el servidor. Verifica que JSON Server esté activo.');
-    } finally {
-        botonSubmit.disabled = false;
-        botonSubmit.textContent = textoOriginalBoton;
-    }
-});
+        const textoOriginalBoton = botonSubmit.textContent;
+        botonSubmit.disabled = true;
+        botonSubmit.textContent = 'Verificando...';
+
+        try {
+            const resultado = await verificarCredenciales(email.value, password.value);
+
+            if (!resultado.ok) {
+                if (resultado.motivo === 'correo_no_existe') {
+                    mostrarAlertaLogin('No encontramos ninguna cuenta registrada con este correo electrónico.');
+                    email.focus();
+                } else {
+                    mostrarAlertaLogin('La contraseña ingresada es incorrecta. Inténtalo de nuevo.');
+                    password.value = '';
+                    password.focus();
+                }
+                return;
+            }
+
+            if (remember && remember.checked) {
+                localStorage.setItem(CLAVE_CORREO, email.value.trim());
+            } else {
+                localStorage.removeItem(CLAVE_CORREO);
+            }
+
+            const sesionGuardada = guardarSesion({
+                id: resultado.usuario.id,
+                nombre: resultado.usuario.nombre,
+                email: resultado.usuario.email
+            });
+
+            if (!sesionGuardada) {
+                mostrarAlertaLogin('No pudimos iniciar tu sesión en este navegador. Revisa que permita guardar datos del sitio.');
+                return;
+            }
+
+            const destino = form.getAttribute('action') || 'dashboard.html';
+            window.location.replace(destino);
+        } catch (error) {
+            console.error('Error al verificar credenciales:', error);
+            mostrarAlertaLogin('No pudimos conectarnos con el servidor. Verifica que JSON Server esté activo.');
+        } finally {
+            botonSubmit.disabled = false;
+            botonSubmit.textContent = textoOriginalBoton;
+        }
+    });
+}
