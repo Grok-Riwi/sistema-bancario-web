@@ -4,21 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    
-    <style>html.ruta-protegida { visibility: hidden; }</style>
+    <!-- GROK-10: ruta privada. Oculta hasta confirmar la sesión. -->
+    <style>
+        html { scroll-behavior: smooth; }
+        html.ruta-protegida { visibility: hidden; }
+    </style>
     <script type="module">
         import { protegerRuta } from '../js/routeGuard.js';
 
         protegerRuta();
     </script>
 
-    
+    <!-- GROK-12: SweetAlert2 para confirmar el cierre de sesión. -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"
             integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2"
             crossorigin="anonymous"></script>
 
-    <script type="module" src="../js/logout.js"></script>
-    <script type="module" src="../js/dashboard.js"></script>
+    <script type="module" src="js/logout.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
 
     <title>Mi cuenta | Nova Finance</title>
     <link rel="stylesheet" href="../css/styles.css">
@@ -126,8 +129,8 @@
                     Miércoles, 10 de diciembre
                 </p>
 
-                <h1 id="saludo-usuario" class="text-2xl font-bold mt-1">
-                    ¡Hola! 👋
+                <h1 class="text-2xl font-bold mt-1">
+                    ¡Hola, Carlos! 👋
                 </h1>
 
                 <p class="text-sm text-gray-500 mt-1">
@@ -191,12 +194,14 @@
                 <div class="flex flex-wrap gap-3 mt-10">
 
                     <a href="#transferencias"
-                       class="bg-white text-primary px-5 py-3 rounded-xl font-bold text-sm">
+                       id="btn-acceso-rapido-transferencias"
+                       aria-label="Ir al módulo de transferencias"
+                       class="bg-white/10 text-primary px-5 py-3 rounded-xl font-bold text-sm hover:bg-purple-50 transition">
                         ↗ Enviar dinero
                     </a>
 
                     <a href="#cuentas"
-                       class="bg-white/10 border border-white/20 px-5 py-3 rounded-xl font-semibold text-sm">
+                       class="bg-white/10 border border-white/20 px-5 py-3 rounded-xl font-semibold text-sm hover:bg-white/20 transition">
                         Mis cuentas
                     </a>
 
@@ -283,72 +288,61 @@
 
             </div>
 
-            <div class="grid md:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
 
-                <div class="card">
-
-                    <div class="flex justify-between">
-                        <span class="text-gray-400 text-sm">Cuenta principal</span>
-                        <span class="text-primary">●</span>
+                <article class="card account-card" aria-label="Cuenta principal de ahorros">
+                    <div class="account-card__top">
+                        <div>
+                            <p class="account-card__eyebrow">Cuenta principal</p>
+                            <h3 class="account-card__type">Cuenta de ahorros</h3>
+                        </div>
+                        <span class="account-card__icon account-card__icon--primary" aria-hidden="true">▤</span>
                     </div>
 
-                    <h3 class="text-2xl font-bold mt-5">
-                        $5.800.000
-                    </h3>
+                    <p class="account-card__label">Saldo disponible</p>
+                    <p class="account-card__balance">$ 5.800.000 <span>COP</span></p>
 
-                    <p class="text-xs text-gray-400 mt-2">
-                        Cuenta de ahorros
-                    </p>
+                    <div class="account-card__number">
+                        <span>Número de cuenta</span>
+                        <strong aria-label="Cuenta enmascarada terminada en 4821">•••• •••• 4821</strong>
+                    </div>
+                </article>
 
-                    <p class="text-xs text-gray-400 mt-4">
-                        •••• •••• 4821
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="flex justify-between">
-                        <span class="text-gray-400 text-sm">Cuenta secundaria</span>
-                        <span class="text-green-500">●</span>
+                <article class="card account-card" aria-label="Cuenta secundaria de ahorros">
+                    <div class="account-card__top">
+                        <div>
+                            <p class="account-card__eyebrow">Cuenta secundaria</p>
+                            <h3 class="account-card__type">Cuenta de ahorros</h3>
+                        </div>
+                        <span class="account-card__icon account-card__icon--green" aria-hidden="true">▤</span>
                     </div>
 
-                    <h3 class="text-2xl font-bold mt-5">
-                        $2.000.000
-                    </h3>
+                    <p class="account-card__label">Saldo disponible</p>
+                    <p class="account-card__balance">$ 2.000.000 <span>COP</span></p>
 
-                    <p class="text-xs text-gray-400 mt-2">
-                        Cuenta de ahorros
-                    </p>
+                    <div class="account-card__number">
+                        <span>Número de cuenta</span>
+                        <strong aria-label="Cuenta enmascarada terminada en 7291">•••• •••• 7291</strong>
+                    </div>
+                </article>
 
-                    <p class="text-xs text-gray-400 mt-4">
-                        •••• •••• 7291
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="flex justify-between">
-                        <span class="text-gray-400 text-sm">Cuenta de gastos</span>
-                        <span class="text-orange-500">●</span>
+                <article class="card account-card" aria-label="Cuenta de gastos de uso diario">
+                    <div class="account-card__top">
+                        <div>
+                            <p class="account-card__eyebrow">Cuenta de gastos</p>
+                            <h3 class="account-card__type">Cuenta de uso diario</h3>
+                        </div>
+                        <span class="account-card__icon account-card__icon--orange" aria-hidden="true">▤</span>
                     </div>
 
-                    <h3 class="text-2xl font-bold mt-5">
-                        $650.000
-                    </h3>
+                    <p class="account-card__label">Saldo disponible</p>
+                    <p class="account-card__balance">$ 650.000 <span>COP</span></p>
 
-                    <p class="text-xs text-gray-400 mt-2">
-                        Cuenta de uso diario
-                    </p>
-
-                    <p class="text-xs text-gray-400 mt-4">
-                        •••• •••• 1932
-                    </p>
-
-                </div>
+                    <div class="account-card__number">
+                        <span>Número de cuenta</span>
+                        <strong aria-label="Cuenta enmascarada terminada en 1932">•••• •••• 1932</strong>
+                    </div>
+                </article>
 
             </div>
 
@@ -742,6 +736,31 @@
 
         </section>
 
+        <section class="bg-white rounded-2xl shadow-sm p-6">
+
+    <div class="flex justify-between items-center mb-6">
+
+        <div>
+            <h2 class="text-xl font-bold text-gray-800">
+                Últimos movimientos
+            </h2>
+
+            <p class="text-sm text-gray-500 mt-1">
+                Consulta tus últimas cinco transacciones.
+            </p>
+        </div>
+
+    </div>
+
+    <div id="lista-movimientos">
+
+        <p class="text-gray-500 text-center py-6">
+            Cargando movimientos...
+        </p>
+
+    </div>
+
+</section>
 
         
 
@@ -754,4 +773,6 @@
 </div>
 
 </body>
+<script type="module" src="./js/movimiento.js"></script>
+
 </html>
