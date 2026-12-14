@@ -7,7 +7,7 @@
 
 import { cerrarSesionStorage } from './session.js';
 
-const RUTA_LOGIN = new URL('../login.html', import.meta.url).href;
+const RUTA_LOGIN = new URL('../pages/login.html', import.meta.url).href;
 const SELECTOR_LOGOUT = '#btn-logout, .btn-logout';
 
 const TITULO = '¿Cerrar sesión?';
