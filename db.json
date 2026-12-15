@@ -21,6 +21,28 @@
       "aceptaTerminos": true,
       "creadoEn": "2026-12-15T20:11:51.715Z",
       "id": "n1o6PpzeycI"
+    },
+    {
+      "nombre": "prueba",
+      "documento": "1234567890",
+      "fechaNacimiento": "2003-06-26",
+      "email": "prueba@gmail.com",
+      "telefono": "3126789345",
+      "password": "prueba1234",
+      "aceptaTerminos": true,
+      "creadoEn": "2026-12-15T21:12:20.027Z",
+      "id": "6Hbm-epAm3g"
+    },
+    {
+      "nombre": "samuel",
+      "documento": "1234509876",
+      "fechaNacimiento": "2001-01-17",
+      "email": "samuel17@gmail.com",
+      "telefono": "3113456874",
+      "password": "holacomova1234",
+      "aceptaTerminos": true,
+      "creadoEn": "2026-12-15T21:25:35.038Z",
+      "id": "7Ei1WsW7Bgc"
     }
   ],
   "movimientos": [
@@ -121,6 +143,54 @@
       "saldo": 0,
       "usuarioId": "n1o6PpzeycI",
       "id": "bnjSUyAAPw0"
+    },
+    {
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 1000000,
+      "usuarioId": "6Hbm-epAm3g",
+      "id": "g0YLSRADFSI"
+    },
+    {
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 0,
+      "usuarioId": "6Hbm-epAm3g",
+      "id": "svWUeQ_62yk"
+    },
+    {
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 0,
+      "usuarioId": "6Hbm-epAm3g",
+      "id": "13uxPqVPTTQ"
+    },
+    {
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 1000000,
+      "usuarioId": "7Ei1WsW7Bgc",
+      "id": "AzlkusHwWtA"
+    },
+    {
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 0,
+      "usuarioId": "7Ei1WsW7Bgc",
+      "id": "QBAN-he83Rw"
+    },
+    {
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 0,
+      "usuarioId": "7Ei1WsW7Bgc",
+      "id": "R2aag2lzjAc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
