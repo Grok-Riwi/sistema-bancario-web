@@ -20,8 +20,8 @@
             integrity="sha384-nLoOnA/BDh8A/jxqtckg4DumuCGOBYUnNJLZdQz/zfYNp3wcjGSoWTAzgko06G/2"
             crossorigin="anonymous"></script>
 
-    <script type="module" src="js/logout.js"></script>
-    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="../js/logout.js"></script>
+    <script type="module" src="../js/dashboard.js"></script>
 
     <title>Mi cuenta | Nova Finance</title>
     <link rel="stylesheet" href="../css/styles.css">
@@ -107,7 +107,8 @@
                 </a>
             </div>
 
-            <a href="login.html"
+            <!-- Si logout.js no cargara, ?cerrar=1 hace que el login cierre la sesión. -->
+            <a href="login.html?cerrar=1"
                id="btn-logout"
                class="sidebar-link mt-5 text-red-500">
                 <span>⇥</span>
@@ -123,12 +124,12 @@
         <header class="flex flex-col sm:flex-row justify-between sm:items-center gap-5 mb-10">
 
             <div>
-                <p class="text-sm text-gray-400">
-                    Miércoles, 10 de diciembre
+                <p id="fecha-actual" class="text-sm text-gray-400">
+                    Hoy
                 </p>
 
                 <h1 id="saludo-usuario" class="text-2xl font-bold mt-1">
-                    ¡Hola, Carlos! 👋
+                    ¡Hola! 👋
                 </h1>
 
                 <p class="text-sm text-gray-500 mt-1">
@@ -147,11 +148,11 @@
 
                 <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-full bg-purple-100 flex items-center justify-center text-primary font-bold">
-                        CR
+                        <span id="iniciales-usuario">U</span>
                     </div>
 
                     <div>
-                        <p class="text-sm font-bold">Carlos Rodríguez</p>
+                        <p id="nombre-usuario" class="text-sm font-bold">Usuario</p>
                         <p class="text-xs text-gray-400">Cliente Nova</p>
                     </div>
                 </div>
@@ -167,7 +168,7 @@
                 <div class="flex justify-between items-center">
 
                     <p class="text-purple-200 text-sm">
-                        Saldo total disponible
+                        Saldo total consolidado
                     </p>
 
                     <span class="text-purple-200 text-sm">
@@ -176,11 +177,11 @@
 
                 </div>
 
-                <h2 class="text-4xl md:text-5xl font-bold mt-5">
-                    $ 8.450.000
+                <h2 id="saldo-total" class="text-4xl md:text-5xl font-bold mt-5" aria-live="polite">
+                    Cargando...
                 </h2>
 
-                <p class="text-purple-200 text-xs mt-3">
+                <p id="saldo-detalle" class="text-purple-200 text-xs mt-3">
                     COP · Pesos colombianos
                 </p>
 
@@ -281,61 +282,11 @@
 
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div id="lista-cuentas" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
 
-                <article class="card account-card" aria-label="Cuenta principal de ahorros">
-                    <div class="account-card__top">
-                        <div>
-                            <p class="account-card__eyebrow">Cuenta principal</p>
-                            <h3 class="account-card__type">Cuenta de ahorros</h3>
-                        </div>
-                        <span class="account-card__icon account-card__icon--primary" aria-hidden="true">▤</span>
-                    </div>
-
-                    <p class="account-card__label">Saldo disponible</p>
-                    <p class="account-card__balance">$ 5.800.000 <span>COP</span></p>
-
-                    <div class="account-card__number">
-                        <span>Número de cuenta</span>
-                        <strong aria-label="Cuenta enmascarada terminada en 4821">•••• •••• 4821</strong>
-                    </div>
-                </article>
-
-                <article class="card account-card" aria-label="Cuenta secundaria de ahorros">
-                    <div class="account-card__top">
-                        <div>
-                            <p class="account-card__eyebrow">Cuenta secundaria</p>
-                            <h3 class="account-card__type">Cuenta de ahorros</h3>
-                        </div>
-                        <span class="account-card__icon account-card__icon--green" aria-hidden="true">▤</span>
-                    </div>
-
-                    <p class="account-card__label">Saldo disponible</p>
-                    <p class="account-card__balance">$ 2.000.000 <span>COP</span></p>
-
-                    <div class="account-card__number">
-                        <span>Número de cuenta</span>
-                        <strong aria-label="Cuenta enmascarada terminada en 7291">•••• •••• 7291</strong>
-                    </div>
-                </article>
-
-                <article class="card account-card" aria-label="Cuenta de gastos de uso diario">
-                    <div class="account-card__top">
-                        <div>
-                            <p class="account-card__eyebrow">Cuenta de gastos</p>
-                            <h3 class="account-card__type">Cuenta de uso diario</h3>
-                        </div>
-                        <span class="account-card__icon account-card__icon--orange" aria-hidden="true">▤</span>
-                    </div>
-
-                    <p class="account-card__label">Saldo disponible</p>
-                    <p class="account-card__balance">$ 650.000 <span>COP</span></p>
-
-                    <div class="account-card__number">
-                        <span>Número de cuenta</span>
-                        <strong aria-label="Cuenta enmascarada terminada en 1932">•••• •••• 1932</strong>
-                    </div>
-                </article>
+                <p class="text-gray-500 py-6">
+                    Cargando cuentas...
+                </p>
 
             </div>
 
@@ -593,208 +544,7 @@
 
         </section>
 
-        <section id="movimientos" class="card">
-
-            <div class="flex flex-col md:flex-row justify-between md:items-center gap-5 mb-7">
-
-                <div>
-                    <h2 class="text-xl font-bold">
-                        Últimos movimientos
-                    </h2>
-
-                    <p class="text-sm text-gray-400 mt-1">
-                        Consulta tus operaciones recientes.
-                    </p>
-                </div>
-
-                <a href="#movimientos" class="text-primary text-sm font-semibold">
-                    Ver todos →
-                </a>
-
-            </div>
-
-            <form action="#movimientos" method="get"
-                  class="grid sm:grid-cols-3 gap-3 mb-7">
-
-                <select name="tipo" class="input-field text-sm">
-                    <option value="">Todos los movimientos</option>
-                    <option value="ingreso">Ingresos</option>
-                    <option value="gasto">Gastos</option>
-                    <option value="transferencia">Transferencias</option>
-                </select>
-
-                <input
-                    type="date"
-                    name="fecha"
-                    class="input-field text-sm">
-
-                <button type="submit" class="btn-primary text-sm">
-                    Filtrar movimientos
-                </button>
-
-            </form>
-
-            <div class="overflow-x-auto">
-
-                <table class="w-full text-left min-w-[650px]">
-
-                    <thead>
-
-                        <tr class="text-xs text-gray-400 border-b border-gray-100">
-
-                            <th class="pb-4 font-semibold">Movimiento</th>
-                            <th class="pb-4 font-semibold">Fecha</th>
-                            <th class="pb-4 font-semibold">Categoría</th>
-                            <th class="pb-4 font-semibold">Estado</th>
-                            <th class="pb-4 font-semibold text-right">Valor</th>
-
-                        </tr>
-
-                    </thead>
-
-                    <tbody class="text-sm">
-
-                        <tr class="border-b border-gray-100">
-
-                            <td class="py-5">
-                                <div class="flex items-center gap-3">
-
-                                    <div class="w-10 h-10 bg-green-100 text-green-600 rounded-xl flex items-center justify-center">
-                                        ↙
-                                    </div>
-
-                                    <div>
-                                        <p class="font-semibold">Pago de nómina</p>
-                                        <p class="text-xs text-gray-400">Empresa ABC</p>
-                                    </div>
-
-                                </div>
-                            </td>
-
-                            <td class="text-gray-500">10 Dic 2026</td>
-
-                            <td class="text-gray-500">Ingreso</td>
-
-                            <td>
-                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
-                                    Completado
-                                </span>
-                            </td>
-
-                            <td class="text-right font-bold text-green-600">
-                                +$2.500.000
-                            </td>
-
-                        </tr>
-
-                        <tr class="border-b border-gray-100">
-
-                            <td class="py-5">
-                                <div class="flex items-center gap-3">
-
-                                    <div class="w-10 h-10 bg-red-100 text-red-500 rounded-xl flex items-center justify-center">
-                                        ↗
-                                    </div>
-
-                                    <div>
-                                        <p class="font-semibold">Compra supermercado</p>
-                                        <p class="text-xs text-gray-400">Supermercado</p>
-                                    </div>
-
-                                </div>
-                            </td>
-
-                            <td class="text-gray-500">09 Dic 2026</td>
-
-                            <td class="text-gray-500">Gasto</td>
-
-                            <td>
-                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
-                                    Completado
-                                </span>
-                            </td>
-
-                            <td class="text-right font-bold text-red-500">
-                                -$185.000
-                            </td>
-
-                        </tr>
-
-                        <tr class="border-b border-gray-100">
-
-                            <td class="py-5">
-                                <div class="flex items-center gap-3">
-
-                                    <div class="w-10 h-10 bg-purple-100 text-primary rounded-xl flex items-center justify-center">
-                                        ↗
-                                    </div>
-
-                                    <div>
-                                        <p class="font-semibold">Transferencia enviada</p>
-                                        <p class="text-xs text-gray-400">María González</p>
-                                    </div>
-
-                                </div>
-                            </td>
-
-                            <td class="text-gray-500">08 Dic 2026</td>
-
-                            <td class="text-gray-500">Transferencia</td>
-
-                            <td>
-                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
-                                    Completado
-                                </span>
-                            </td>
-
-                            <td class="text-right font-bold text-red-500">
-                                -$120.000
-                            </td>
-
-                        </tr>
-
-                        <tr>
-
-                            <td class="py-5">
-                                <div class="flex items-center gap-3">
-
-                                    <div class="w-10 h-10 bg-green-100 text-green-600 rounded-xl flex items-center justify-center">
-                                        ↙
-                                    </div>
-
-                                    <div>
-                                        <p class="font-semibold">Transferencia recibida</p>
-                                        <p class="text-xs text-gray-400">Juan Pérez</p>
-                                    </div>
-
-                                </div>
-                            </td>
-
-                            <td class="text-gray-500">07 Dic 2026</td>
-
-                            <td class="text-gray-500">Ingreso</td>
-
-                            <td>
-                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
-                                    Completado
-                                </span>
-                            </td>
-
-                            <td class="text-right font-bold text-green-600">
-                                +$350.000
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-        <section class="bg-white rounded-2xl shadow-sm p-6 mt-10">
+        <section id="movimientos" class="bg-white rounded-2xl shadow-sm p-6 mt-10">
 
             <div class="flex justify-between items-center mb-6">
 
@@ -828,8 +578,10 @@
 
 </div>
 
+<script type="module" src="../js/saldo.js"></script>
+<script type="module" src="../js/movimiento.js"></script>
+<script type="module" src="../js/depositos.js"></script>
+
 </body>
-<script type="module" src="./js/movimiento.js"></script>
-<script type="module" src="./js/depositos.js"></script>
 
 </html>

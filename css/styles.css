@@ -1,12 +1,13 @@
-@import "tailwindcss";
+[id^="error-"]:empty {
+    display: none;
+}
 
-@theme {
-    --color-primary: #6c35de;
-    --color-primary-dark: #5123b8;
-    --color-primary-light: #f2edff;
-    --color-background: #f8f7fb;
-    --color-text-main: #211b2e;
-    --color-text-muted: #85808f;
+.text-primary {
+    color: #6c35de;
+}
+
+.hover\:text-primary:hover {
+    color: #6c35de;
 }
 
 * {

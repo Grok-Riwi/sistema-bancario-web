@@ -3,7 +3,15 @@ const fecha = document.getElementById('fecha-nacimiento');
 const password = document.getElementById('password');
 const confirmar = document.getElementById('confirmar-password');
 
+const API_USUARIOS = 'http://localhost:3000/usuarios';
+const API_CUENTAS = 'http://localhost:3000/cuentas';
 const EDAD_MINIMA = 18;
+const botonSubmit = form.querySelector('button[type="submit"]');
+const CUENTAS_INICIALES = [
+    { tipo: 'Cuenta principal', nombre: 'Cuenta de ahorros', numero: '4821', saldo: 1000000 },
+    { tipo: 'Cuenta secundaria', nombre: 'Cuenta de ahorros', numero: '7291', saldo: 0 },
+    { tipo: 'Cuenta de gastos', nombre: 'Cuenta de uso diario', numero: '1932', saldo: 0 }
+];
 const dosDigitos = (n) => String(n).padStart(2, '0');
 const hoy = new Date();
 fecha.max = `${hoy.getFullYear()}-${dosDigitos(hoy.getMonth() + 1)}-${dosDigitos(hoy.getDate())}`;
@@ -86,8 +94,56 @@ function mostrarEdad() {
 fecha.addEventListener('input', mostrarEdad);
 mostrarEdad();
 
+function avisar(icono, titulo, texto) {
+    return Swal.fire({
+        icon: icono,
+        title: titulo,
+        text: texto,
+        confirmButtonText: 'Entendido',
+        confirmButtonColor: '#6c35de'
+    });
+}
 
-form.addEventListener('submit', (event) => {
+async function consultarUsuarios() {
+    const respuesta = await fetch(API_USUARIOS);
+
+    if (!respuesta.ok) {
+        throw new Error(`Error al consultar usuarios (${respuesta.status})`);
+    }
+
+    return respuesta.json();
+}
+
+async function enviarJson(url, datos) {
+    const respuesta = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(`Error al guardar los datos (${respuesta.status})`);
+    }
+
+    return respuesta.json();
+}
+
+async function crearUsuarioConCuentas(datosUsuario) {
+    const usuario = await enviarJson(API_USUARIOS, datosUsuario);
+
+    try {
+        for (const cuenta of CUENTAS_INICIALES) {
+            await enviarJson(API_CUENTAS, { ...cuenta, usuarioId: usuario.id });
+        }
+    } catch (error) {
+        await fetch(`${API_USUARIOS}/${encodeURIComponent(usuario.id)}`, { method: 'DELETE' }).catch(() => {});
+        throw error;
+    }
+
+    return usuario;
+}
+
+form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const invalidos = Object.keys(reglas).filter((id) => !validarCampo(id));
@@ -98,55 +154,51 @@ form.addEventListener('submit', (event) => {
     }
 
     if (calcularEdad(fecha.value) < EDAD_MINIMA) {
-        Swal.fire({
-            icon: 'info',
-            title: 'No es posible crear la cuenta',
-            text: 'Debes ser mayor de 18 años. Acércate a la oficina más cercana para recibir asesoría.',
-            confirmButtonText: 'Entendido',
-            confirmButtonColor: '#6c35de'
-        });
+        avisar('info', 'No es posible crear la cuenta', 'Debes ser mayor de 18 años. Acércate a la oficina más cercana para recibir asesoría.');
         return;
     }
 
-    const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
-    const emailIngresado = document.getElementById('email').value.trim().toLowerCase();
-    const docIngresado = document.getElementById('documento').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const documento = document.getElementById('documento').value.trim();
+    const textoBoton = botonSubmit ? botonSubmit.textContent : '';
 
-    if (usuarios.some((u) => (u.email || '').trim().toLowerCase() === emailIngresado || u.documento === docIngresado)) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Usuario ya registrado',
-            text: 'El correo electrónico o documento ya tiene una cuenta activa.',
-            confirmButtonColor: '#6c35de'
-        });
-        return;
+    if (botonSubmit) {
+        botonSubmit.disabled = true;
+        botonSubmit.textContent = 'Creando cuenta...';
     }
 
-    const nuevoUsuario = {
-        id: Date.now(),
-        nombre: document.getElementById('nombre').value.trim(),
-        documento: docIngresado,
-        fechaNacimiento: fecha.value,
-        email: emailIngresado,
-        telefono: document.getElementById('telefono').value.trim(),
-        password: password.value,
-        cuentas: [
-            { tipo: 'Cuenta principal', nombre: 'Cuenta de ahorros', numero: '4821', saldo: 1000000 },
-            { tipo: 'Cuenta secundaria', nombre: 'Cuenta de ahorros', numero: '7291', saldo: 0 },
-            { tipo: 'Cuenta de gastos', nombre: 'Cuenta de uso diario', numero: '1932', saldo: 0 }
-        ],
-        movimientos: []
-    };
+    try {
+        const usuarios = await consultarUsuarios();
+        const yaExiste = usuarios.some((usuario) =>
+            String(usuario.email || '').trim().toLowerCase() === email ||
+            String(usuario.documento || '').trim() === documento
+        );
 
-    usuarios.push(nuevoUsuario);
-    localStorage.setItem('usuarios', JSON.stringify(usuarios));
+        if (yaExiste) {
+            await avisar('error', 'Usuario ya registrado', 'El correo electrónico o documento ya tiene una cuenta activa.');
+            return;
+        }
 
-    Swal.fire({
-        icon: 'success',
-        title: '¡Cuenta creada!',
-        text: 'Ahora puedes iniciar sesión con tus datos.',
-        confirmButtonColor: '#6c35de'
-    }).then(() => {
+        await crearUsuarioConCuentas({
+            nombre: document.getElementById('nombre').value.trim(),
+            documento,
+            fechaNacimiento: fecha.value,
+            email,
+            telefono: document.getElementById('telefono').value.replace(/\s/g, ''),
+            password: password.value,
+            aceptaTerminos: terminos.checked,
+            creadoEn: new Date().toISOString()
+        });
+
+        await avisar('success', '¡Cuenta creada!', 'Ahora puedes iniciar sesión con tus datos.');
         window.location.href = form.getAttribute('action') || 'login.html';
-    });
+    } catch (error) {
+        console.error('Error al registrar el usuario:', error);
+        avisar('error', 'No pudimos crear tu cuenta', 'No fue posible conectarnos con el servidor. Verifica que JSON Server esté activo e inténtalo de nuevo.');
+    } finally {
+        if (botonSubmit) {
+            botonSubmit.disabled = false;
+            botonSubmit.textContent = textoBoton;
+        }
+    }
 });
