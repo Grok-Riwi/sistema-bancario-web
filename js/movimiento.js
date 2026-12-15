@@ -50,6 +50,21 @@ async function obtenerUltimosMovimientos() {
 
 
 /**
+ * Escapa el texto para insertarlo de forma segura como HTML.
+ */
+function escaparHtml(texto) {
+
+    return String(texto ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+}
+
+
+/**
  * Formatea los valores monetarios.
  */
 function formatearValor(valor) {
@@ -124,7 +139,7 @@ export async function mostrarMovimientos() {
                     <div class="flex flex-col">
 
                         <h3 class="font-semibold text-gray-800">
-                            ${movimiento.descripcion}
+                            ${escaparHtml(movimiento.descripcion)}
                         </h3>
 
                         <span class="text-sm text-gray-500">

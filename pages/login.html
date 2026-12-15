@@ -7,6 +7,15 @@
     <!-- GROK-10: si ya hay sesión, ir al dashboard. -->
     <script type="module">
         import { redirigirSiAutenticado } from '../js/routeGuard.js';
+        import { cerrarSesionStorage } from '../js/session.js';
+
+        // Llegar con ?cerrar=1 (botón "Cerrar sesión" del dashboard) significa
+        // que el usuario quiere salir: se borra la sesión ANTES de validar,
+        // para que no lo rebote de vuelta al dashboard.
+        if (new URLSearchParams(window.location.search).has('cerrar')) {
+            cerrarSesionStorage();
+            window.history.replaceState(null, '', window.location.pathname);
+        }
 
         redirigirSiAutenticado();
     </script>
@@ -59,7 +68,7 @@
                     Ingresa tus datos para acceder a tu cuenta.
                 </p>
 
-                <form id="form-login" action="dashboard.html" method="get" class="mt-9 space-y-6">
+                <form id="form-login" action="dashboard.html" method="post" class="mt-9 space-y-6">
 
                     <div>
                         <label for="email" class="block text-sm font-semibold mb-2">
