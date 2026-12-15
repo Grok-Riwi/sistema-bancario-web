@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta creada | Nova Finance</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-5">
+
+    <main class="max-w-md w-full bg-white rounded-3xl shadow-xl p-10 text-center">
+
+        <a href="../index.html" class="text-3xl font-extrabold text-primary">
+            nova.
+        </a>
+
+        <div class="mx-auto mt-10 w-20 h-20 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-4xl font-bold"
+             aria-hidden="true">
+            ✓
+        </div>
+
+        <h1 class="text-3xl font-bold text-gray-900 mt-8">
+            ¡Cuenta creada con éxito!
+        </h1>
+
+        <p class="text-gray-500 mt-3">
+            Ya puedes iniciar sesión con tu correo y tu contraseña.
+        </p>
+
+        <a href="login.html" class="btn-primary w-full mt-8 py-4">
+            Ir a iniciar sesión
+        </a>
+
+        <p class="text-xs text-gray-400 mt-5" aria-live="polite">
+            Te llevaremos automáticamente en <span id="segundos">10</span> segundos.
+        </p>
+
+    </main>
+
+    <script>
+        // Cuenta regresiva: al llegar a 0 se va al login. El botón funciona siempre,
+        // incluso si este script no cargara.
+        // La marca solo servía para llegar hasta aquí; ya se puede borrar.
+        sessionStorage.removeItem('nova:registro-exitoso');
+
+        const SEGUNDOS_ESPERA = 10;
+        const contador = document.getElementById('segundos');
+        let restantes = SEGUNDOS_ESPERA;
+
+        const temporizador = setInterval(() => {
+            restantes--;
+            contador.textContent = restantes;
+
+            if (restantes <= 0) {
+                clearInterval(temporizador);
+                window.location.replace('login.html');
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
