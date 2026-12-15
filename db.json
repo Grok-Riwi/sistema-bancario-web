@@ -10,6 +10,17 @@
       "aceptaTerminos": true,
       "creadoEn": "2026-12-11T21:40:55.072Z",
       "id": "Z6bmvi8WslA"
+    },
+    {
+      "nombre": "samuel",
+      "documento": "1050105405",
+      "fechaNacimiento": "2004-06-19",
+      "email": "samuel@gmail.com",
+      "telefono": "3116981486",
+      "password": "holacomovas123",
+      "aceptaTerminos": true,
+      "creadoEn": "2026-12-15T20:11:51.715Z",
+      "id": "n1o6PpzeycI"
     }
   ],
   "movimientos": [
@@ -62,6 +73,55 @@
       "valor": 50000
     }
   ],
+  "cuentas": [
+    {
+      "id": "cta-4821",
+      "usuarioId": "Z6bmvi8WslA",
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 5800000
+    },
+    {
+      "id": "cta-7291",
+      "usuarioId": "Z6bmvi8WslA",
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 2000000
+    },
+    {
+      "id": "cta-1932",
+      "usuarioId": "Z6bmvi8WslA",
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 650000
+    },
+    {
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 1000000,
+      "usuarioId": "n1o6PpzeycI",
+      "id": "AuZqVAvtSac"
+    },
+    {
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 0,
+      "usuarioId": "n1o6PpzeycI",
+      "id": "DCwexPQODE8"
+    },
+    {
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 0,
+      "usuarioId": "n1o6PpzeycI",
+      "id": "bnjSUyAAPw0"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
-

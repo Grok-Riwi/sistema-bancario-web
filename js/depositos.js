@@ -1,7 +1,9 @@
 import { obtenerSesion } from './session.js';
 import { mostrarMovimientos } from './movimiento.js';
+import { actualizarSaldos, obtenerCuentas } from './saldo.js';
 
 const API_MOVIMIENTOS = 'http://localhost:3000/movimientos';
+const API_CUENTAS = 'http://localhost:3000/cuentas';
 
 const btnAccesoRapidoDepositos = document.getElementById('btn-acceso-rapido-depositos');
 const seccionDepositos = document.getElementById('depositos');
@@ -47,6 +49,25 @@ function irADepositos(evento) {
     }, 250);
 }
 
+async function buscarCuenta(usuarioId, numero) {
+    const cuentas = await obtenerCuentas(usuarioId);
+    return cuentas.find((cuenta) => String(cuenta.numero) === String(numero)) || null;
+}
+
+async function actualizarSaldoCuenta(cuentaId, saldo) {
+    const respuesta = await fetch(`${API_CUENTAS}/${encodeURIComponent(cuentaId)}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ saldo })
+    });
+
+    if (!respuesta.ok) {
+        throw new Error('Error al actualizar el saldo de la cuenta.');
+    }
+}
+
 async function registrarDeposito(evento) {
     evento.preventDefault();
 
@@ -72,6 +93,7 @@ async function registrarDeposito(evento) {
         descripcion,
         fecha: new Date().toISOString(),
         tipo: 'ingreso',
+        cuentaNumero: cuenta,
         valor
     };
 
@@ -80,24 +102,33 @@ async function registrarDeposito(evento) {
             btnConfirmarDeposito.disabled = true;
         }
 
+        const cuentaDestino = await buscarCuenta(usuario.id, cuenta);
+
+        if (!cuentaDestino) {
+            mostrarMensaje('No encontramos la cuenta seleccionada.', true);
+            return;
+        }
+
+        const saldoAnterior = Number(cuentaDestino.saldo) || 0;
+        await actualizarSaldoCuenta(cuentaDestino.id, saldoAnterior + valor);
+
         const respuesta = await fetch(API_MOVIMIENTOS, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(nuevoMovimiento)
-        });
+        }).catch(() => null);
 
-        if (!respuesta.ok) {
+        if (!respuesta || !respuesta.ok) {
+            await actualizarSaldoCuenta(cuentaDestino.id, saldoAnterior).catch(() => {});
             throw new Error('Error al registrar el depósito en el servidor.');
         }
 
         formDeposito.reset();
         mostrarMensaje('Depósito registrado correctamente en tus movimientos.');
 
-        if (typeof mostrarMovimientos === 'function') {
-            await mostrarMovimientos();
-        }
+        await Promise.all([mostrarMovimientos(), actualizarSaldos()]);
     } catch (error) {
         console.error('Error en depósito:', error);
         mostrarMensaje('No se pudo registrar el depósito. Verifica que json-server esté activo.', true);
