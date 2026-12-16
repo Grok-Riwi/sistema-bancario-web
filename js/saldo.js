@@ -1,6 +1,10 @@
 import { obtenerSesion } from './session.js';
 
 const API_CUENTAS = 'http://localhost:3000/cuentas';
+
+// Tope por operación (depósitos y transferencias). Evita montos absurdos y
+// la pérdida de precisión de los números muy grandes en JavaScript.
+export const MONTO_MAXIMO_OPERACION = 50000000;
 const MENSAJE_ERROR = 'No pudimos consultar tus cuentas. Verifica que JSON Server esté activo.';
 const VARIANTES_ICONO = ['primary', 'green', 'orange'];
 
@@ -9,7 +13,7 @@ const elementoDetalle = document.getElementById('saldo-detalle');
 const contenedorCuentas = document.getElementById('lista-cuentas');
 const textoDetalleOriginal = elementoDetalle ? elementoDetalle.textContent : '';
 
-const formatoPesos = new Intl.NumberFormat('es-CO', {
+export const formatoPesos = new Intl.NumberFormat('es-CO', {
     style: 'currency',
     currency: 'COP',
     maximumFractionDigits: 0
@@ -38,6 +42,21 @@ export async function obtenerCuentas(usuarioId) {
     }
 
     return cuentas;
+}
+
+/**
+ * Cambia el saldo de una cuenta en JSON Server.
+ */
+export async function actualizarSaldoCuenta(cuentaId, saldo) {
+    const respuesta = await fetch(`${API_CUENTAS}/${encodeURIComponent(cuentaId)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ saldo })
+    });
+
+    if (!respuesta.ok) {
+        throw new Error('Error al actualizar el saldo de la cuenta.');
+    }
 }
 
 function crearElemento(etiqueta, clase, texto) {
@@ -131,6 +150,11 @@ export async function actualizarSaldos() {
         }
 
         mostrarCuentas(cuentas);
+
+        // Avisa a otros módulos (por ejemplo, el selector de transferencias)
+        // para que refresquen sus listas con los saldos nuevos.
+        document.dispatchEvent(new CustomEvent('cuentas-actualizadas', { detail: cuentas }));
+
         return cuentas;
     } catch (error) {
         console.error('Error al calcular el saldo consolidado:', error);
