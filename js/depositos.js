@@ -1,9 +1,15 @@
 import { obtenerSesion } from './session.js';
 import { mostrarMovimientos } from './movimiento.js';
-import { actualizarSaldos, obtenerCuentas } from './saldo.js';
+import {
+    actualizarSaldos,
+    actualizarSaldoCuenta,
+    obtenerCuentas,
+    formatoPesos,
+    MONTO_MAXIMO_OPERACION
+} from './saldo.js';
+import { mostrarMensaje } from './mensajes.js';
 
 const API_MOVIMIENTOS = 'http://localhost:3000/movimientos';
-const API_CUENTAS = 'http://localhost:3000/cuentas';
 
 const btnAccesoRapidoDepositos = document.getElementById('btn-acceso-rapido-depositos');
 const seccionDepositos = document.getElementById('depositos');
@@ -13,28 +19,6 @@ const inputMonto = document.getElementById('deposito-monto');
 const inputDescripcion = document.getElementById('deposito-descripcion');
 const contenedorMensaje = document.getElementById('deposito-mensaje');
 const btnConfirmarDeposito = document.getElementById('btn-confirmar-deposito');
-
-function mostrarMensaje(texto, esError = false) {
-    if (!contenedorMensaje) return;
-
-    contenedorMensaje.textContent = texto;
-    contenedorMensaje.classList.remove(
-        'hidden',
-        'bg-green-50',
-        'text-green-700',
-        'border',
-        'border-green-200',
-        'bg-red-50',
-        'text-red-700',
-        'border-red-200'
-    );
-
-    if (esError) {
-        contenedorMensaje.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
-    } else {
-        contenedorMensaje.classList.add('bg-green-50', 'text-green-700', 'border', 'border-green-200');
-    }
-}
 
 function irADepositos(evento) {
     if (!seccionDepositos) return;
@@ -54,18 +38,20 @@ async function buscarCuenta(usuarioId, numero) {
     return cuentas.find((cuenta) => String(cuenta.numero) === String(numero)) || null;
 }
 
-async function actualizarSaldoCuenta(cuentaId, saldo) {
-    const respuesta = await fetch(`${API_CUENTAS}/${encodeURIComponent(cuentaId)}`, {
-        method: 'PATCH',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ saldo })
-    });
-
-    if (!respuesta.ok) {
-        throw new Error('Error al actualizar el saldo de la cuenta.');
+/**
+ * Devuelve el mensaje de error si el monto no es válido, o '' si está bien.
+ * Debe ser un número entero de pesos, mayor a 0 y menor o igual al tope.
+ */
+function validarMonto(valor) {
+    if (!Number.isInteger(valor) || valor <= 0) {
+        return 'Ingresa un monto entero mayor a 0 COP.';
     }
+
+    if (valor > MONTO_MAXIMO_OPERACION) {
+        return `El valor máximo por depósito es ${formatoPesos.format(MONTO_MAXIMO_OPERACION)}.`;
+    }
+
+    return '';
 }
 
 async function registrarDeposito(evento) {
@@ -73,13 +59,14 @@ async function registrarDeposito(evento) {
 
     const usuario = obtenerSesion();
     if (!usuario || !usuario.id) {
-        mostrarMensaje('No hay una sesión activa válida para realizar el depósito.', true);
+        mostrarMensaje(contenedorMensaje, 'No hay una sesión activa válida para realizar el depósito.', true);
         return;
     }
 
     const valor = Number(inputMonto ? inputMonto.value : 0);
-    if (!Number.isFinite(valor) || valor <= 0) {
-        mostrarMensaje('Ingresa un monto mayor a 0 COP.', true);
+    const errorMonto = validarMonto(valor);
+    if (errorMonto) {
+        mostrarMensaje(contenedorMensaje, errorMonto, true);
         if (inputMonto) inputMonto.focus();
         return;
     }
@@ -105,7 +92,7 @@ async function registrarDeposito(evento) {
         const cuentaDestino = await buscarCuenta(usuario.id, cuenta);
 
         if (!cuentaDestino) {
-            mostrarMensaje('No encontramos la cuenta seleccionada.', true);
+            mostrarMensaje(contenedorMensaje, 'No encontramos la cuenta seleccionada.', true);
             return;
         }
 
@@ -126,12 +113,12 @@ async function registrarDeposito(evento) {
         }
 
         formDeposito.reset();
-        mostrarMensaje('Depósito registrado correctamente en tus movimientos.');
+        mostrarMensaje(contenedorMensaje, 'Depósito registrado correctamente en tus movimientos.');
 
         await Promise.all([mostrarMovimientos(), actualizarSaldos()]);
     } catch (error) {
         console.error('Error en depósito:', error);
-        mostrarMensaje('No se pudo registrar el depósito. Verifica que json-server esté activo.', true);
+        mostrarMensaje(contenedorMensaje, 'No se pudo registrar el depósito. Verifica que json-server esté activo.', true);
     } finally {
         if (btnConfirmarDeposito) {
             btnConfirmarDeposito.disabled = false;

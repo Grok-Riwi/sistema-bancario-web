@@ -1,35 +1,40 @@
 # Nova Finance — Sistema Bancario Web
 
-Aplicación web de banca digital que permite a los usuarios registrarse con validación de identidad y edad, iniciar sesión de forma segura mediante persistencia en **JSON Server** y gestionar sus finanzas personales, cuentas de ahorro y transferencias desde un panel protegido.
+Aplicación web de banca digital educativa: registro con validación de identidad y edad, inicio de sesión contra **JSON Server** y un panel protegido para consultar cuentas, hacer depósitos y transferencias, ver movimientos y administrar el perfil.
 
 ---
 
 ## Características principales
 
-* **Landing Page (`index.html`):** Página principal restaurada y optimizada con la presentación de Nova Finance y accesos directos al inicio de sesión y creación de cuenta.
-* **Registro con validación y cálculo de edad (`registro.html` / `js/registro.js`):**
-  * Validación en tiempo real de nombre completo, documento de identidad (6 a 10 dígitos), correo electrónico, celular colombiano (10 dígitos iniciando en `3`) y contraseña segura.
-  * Cálculo dinámico en vivo de la edad del usuario a partir de su fecha de nacimiento y restricción estricta para mayores de 18 años.
-  * Alertas interactivas con SweetAlert2 y verificación de registros duplicados.
-* **Autenticación e integración con JSON Server (`login.html`):**
-  * Validación de credenciales contra la API REST simulada (`JSON Server`).
-  * Creación y persistencia de sesión activa al iniciar sesión correctamente.
-* **Módulos de sesión y guardia de rutas:**
-  * Protección de vistas privadas (`dashboard.html`): redirige automáticamente al login si no existe una sesión activa.
-  * Cierre de sesión seguro con limpieza del estado del usuario.
-* **Panel financiero (`dashboard.html`):**
-  * Visualización de saldo total consolidado, ingresos y gastos del mes.
-  * Gestión de cuentas (Cuenta principal, Cuenta secundaria y Cuenta de gastos).
-  * Módulo de transferencias entre cuentas propias o a terceros y consulta de movimientos recientes.
+* **Landing page (`index.html`):** presentación de Nova Finance con accesos al inicio de sesión y a la creación de cuenta.
+* **Registro (`pages/registro.html` / `js/registro.js`):**
+  * Validación en tiempo real de nombre, documento (6 a 10 dígitos), correo, celular colombiano (10 dígitos que empiezan por `3`) y contraseña (mínimo 8 caracteres, con letras y números).
+  * Cálculo de la edad en vivo y restricción a mayores de 18 años.
+  * Verificación de correo y documento duplicados.
+  * Al terminar, muestra la página `registro-exitoso.html` con el aviso y un botón para iniciar sesión.
+* **Inicio y cierre de sesión (`pages/login.html`, `js/login.js`, `js/logout.js`):** validación de credenciales, sesión persistente y cierre con confirmación.
+* **Rutas protegidas (`js/routeGuard.js`, `js/session.js`):** el dashboard redirige al login si no hay sesión.
+* **Panel financiero (`pages/dashboard.html`):**
+  * Saldo total consolidado y tarjetas de cuentas.
+  * **Depósitos** a cualquiera de tus cuentas.
+  * **Transferencias** entre tus cuentas o a otra persona (el número de cuenta debe coincidir con el nombre del destinatario), con confirmación y reversión automática si algo falla.
+  * Últimos cinco movimientos.
+  * **Mi perfil** y **Seguridad** (cambio de contraseña).
+
+### Reglas de negocio
+
+* Cada operación (depósito o transferencia) admite como máximo **$50.000.000 COP**, solo en pesos enteros.
+* Una transferencia no puede superar el saldo de la cuenta de origen ni tener el mismo origen y destino.
 
 ---
 
 ## Tecnologías utilizadas
 
-* **HTML5 & CSS3 (Tailwind CSS):** Estructura semántica accesible (`ARIA`) y diseño responsivo.
-* **JavaScript (ES6+):** Arquitectura modular para sesión, guardia de rutas, validaciones con expresiones regulares y peticiones asíncronas (`fetch`).
-* **JSON Server:** Backend simulado mediante API REST (`db.json`) para la gestión de usuarios y sesiones.
-* **SweetAlert2:** Notificaciones y alertas visuales interactivas.
+* **HTML5 y CSS3 (Tailwind CSS por CDN):** estructura semántica y diseño responsivo.
+* **JavaScript (ES modules):** sesión, validaciones y peticiones con `fetch`.
+* **JSON Server:** API REST simulada sobre `db.json`.
+* **SweetAlert2:** avisos y confirmaciones.
+* **Web Crypto (SHA-256):** las contraseñas se guardan como hash.
 
 ---
 
@@ -37,47 +42,71 @@ Aplicación web de banca digital que permite a los usuarios registrarse con vali
 
 ```text
 sistema-bancario-web/
-├── css/
-│   └── styles.css          # Estilos personalizados complementarios
+├── .vscode/settings.json     # Evita que Live Server recargue la página al cambiar db.json
+├── css/styles.css            # Estilos complementarios
 ├── js/
-│   ├── main.js             # Lógica general y del panel financiero
-│   ├── registro.js         # Validaciones y cálculo de edad en el registro
-│   └── sesion.js           # Módulos de sesión y guardia de rutas protegidas
-├── index.html              # Landing page principal
-├── login.html              # Vista de inicio de sesión integrada con JSON Server
-├── registro.html           # Formulario de creación de cuenta
-├── dashboard.html          # Panel principal protegido del cliente
-├── db.json                 # Base de datos local para JSON Server
-└── README.md               # Documentación del proyecto
+│   ├── dashboard.js          # Saludo, iniciales y fecha del panel
+│   ├── depositos.js          # Depósitos
+│   ├── transferencias.js     # Transferencias
+│   ├── perfil.js             # Perfil y cambio de contraseña
+│   ├── saldo.js              # Cuentas, saldo consolidado y tope por operación
+│   ├── movimiento.js         # Últimos movimientos
+│   ├── login.js / logout.js  # Inicio y cierre de sesión
+│   ├── registro.js           # Registro de usuarios
+│   ├── session.js            # Sesión en localStorage
+│   ├── routeGuard.js         # Protección de rutas
+│   ├── hash.js               # Hash SHA-256 de contraseñas
+│   └── mensajes.js           # Avisos dentro de los formularios
+├── pages/
+│   ├── login.html
+│   ├── registro.html
+│   ├── registro-exitoso.html
+│   └── dashboard.html
+├── index.html                # Landing page
+├── db.json                   # Base de datos local (datos de ejemplo)
+├── package.json
+└── README.md
 ```
 
 ---
 
 ## Instalación y ejecución local
 
-1. **Clona el repositorio:**
+1. **Clona el repositorio e instala las dependencias** (necesitas Node.js):
    ```bash
-   git clone <url-del-repositorio>
+   git clone https://github.com/Grok-Riwi/sistema-bancario-web.git
    cd sistema-bancario-web
+   npm install
    ```
 
-2. **Inicia el servidor de datos (JSON Server):**
-   Asegúrate de tener Node.js instalado y ejecuta en la raíz del proyecto:
+2. **Inicia la aplicación:**
    ```bash
-   npx json-server --watch db.json --port 3000
+   npm start
    ```
+   JSON Server sirve la API y también las páginas.
 
-3. **Ejecuta la aplicación web:**
-   * Abre el proyecto en Visual Studio Code y levanta `index.html` usando la extensión **Live Server** (`http://127.0.0.1:5500`).
+3. **Abre** [http://localhost:3000](http://localhost:3000) en el navegador.
+
+> Si prefieres **Live Server**, abre en VS Code la carpeta raíz del proyecto (el archivo `.vscode/settings.json` evita que la página se recargue cada vez que cambia `db.json`) y deja corriendo `npm start` para la API. Abre el proyecto siempre desde `localhost` o `127.0.0.1`: el cifrado de contraseñas no funciona desde la IP de tu red.
+
+### Usuarios de ejemplo
+
+| Usuario | Correo | Contraseña |
+|---|---|---|
+| Usuario Demo | `demo@nova.example` | `Demo12345` |
+| Laura Demo | `laura@nova.example` | `Demo12345` |
+
+Para probar una transferencia a otra persona, entra como Usuario Demo y envía a la cuenta `4821` de `Laura Demo`.
 
 ---
 
-## Historial de funcionalidades integradas
+## Limitaciones conocidas (proyecto educativo)
 
-* **Módulos de sesión y guardia de rutas (`GROK-9..12`):** Control de acceso a rutas privadas y manejo centralizado de la sesión del usuario.
-* **Integración con JSON Server:** Conexión del formulario de `login.html` con la base de datos REST y protección del panel principal.
-* **Restauración de Landing Page:** Corrección y limpieza de `index.html` como página de bienvenida principal.
-* **Cálculo de edad en registro:** Visualización dinámica de la edad calculada en `registro.html` antes de enviar el formulario.
+* JSON Server no tiene autenticación: cualquiera que abra `http://localhost:3000/usuarios` ve los datos de los usuarios y los hashes de sus contraseñas.
+* El inicio de sesión se verifica en el navegador y la sesión es un dato en `localStorage`. En un sistema real, esto debe hacerse en un servidor.
+* El hash SHA-256 no usa sal. Es mejor que guardar texto plano, pero no es suficiente para producción.
+* Las operaciones de dinero son varias escrituras seguidas; no hay transacciones reales.
+* **No subas a GitHub datos reales** en `db.json`. Mientras pruebas, usa `git update-index --assume-unchanged db.json` para que tus pruebas locales no se suban.
 
 ---
 
