@@ -1,4 +1,5 @@
 import { guardarSesion } from './session.js';
+import { generarHashSHA256 } from './hash.js';
 
 const form = document.getElementById('form-login');
 const email = document.getElementById('email');
@@ -9,26 +10,11 @@ const botonSubmit = form ? form.querySelector('button[type="submit"]') : null;
 const API_USUARIOS = 'http://localhost:3000/usuarios';
 const CLAVE_CORREO = 'nova_login_email';
 const LONGITUD_MINIMA_PASSWORD = 8;
-const CLAVE_REGISTRO_EXITOSO = 'nova:registro-exitoso';
-const VIGENCIA_AVISO_MS = 60000;
 
 const reglas = {
     email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Ingresa un correo válido, como correo@ejemplo.com.',
     password: (v) => v.length >= LONGITUD_MINIMA_PASSWORD ? '' : `La contraseña debe tener mínimo ${LONGITUD_MINIMA_PASSWORD} caracteres.`
 };
-
-async function generarHashSHA256(valor) {
-    if (!globalThis.crypto || !globalThis.crypto.subtle) {
-        throw new Error('La API Web Crypto no está disponible. Abre el proyecto mediante localhost o HTTPS.');
-    }
-
-    const datos = new TextEncoder().encode(valor);
-    const resumen = await crypto.subtle.digest('SHA-256', datos);
-
-    return Array.from(new Uint8Array(resumen), (byte) =>
-        byte.toString(16).padStart(2, '0')
-    ).join('');
-}
 
 function mostrarAlertaLogin(mensaje) {
     if (!form || !botonSubmit) return;
@@ -52,36 +38,6 @@ function ocultarAlertaLogin() {
     if (alerta) {
         alerta.classList.add('hidden');
         alerta.textContent = '';
-    }
-}
-
-/**
- * Muestra "¡Cuenta creada!" si el usuario acaba de registrarse (marca puesta por
- * registro.js). Es un aviso fijo en la página: no se cierra solo ni desaparece
- * si la página se recarga; se quita cuando el usuario empieza a escribir.
- */
-function mostrarAvisoCuentaCreada() {
-    const marca = Number(sessionStorage.getItem(CLAVE_REGISTRO_EXITOSO));
-
-    if (!marca || Date.now() - marca > VIGENCIA_AVISO_MS) {
-        sessionStorage.removeItem(CLAVE_REGISTRO_EXITOSO);
-        return;
-    }
-
-    const aviso = document.createElement('div');
-    aviso.id = 'aviso-cuenta-creada';
-    aviso.setAttribute('role', 'status');
-    aviso.className = 'p-3.5 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm font-medium';
-    aviso.textContent = '✓ ¡Cuenta creada con éxito! Ahora inicia sesión con tus datos.';
-    form.prepend(aviso);
-}
-
-function ocultarAvisoCuentaCreada() {
-    sessionStorage.removeItem(CLAVE_REGISTRO_EXITOSO);
-
-    const aviso = document.getElementById('aviso-cuenta-creada');
-    if (aviso) {
-        aviso.remove();
     }
 }
 
@@ -141,8 +97,6 @@ if (form && email && password && botonSubmit) {
         if (remember) remember.checked = true;
     }
 
-    mostrarAvisoCuentaCreada();
-
     form.noValidate = true;
 
     Object.keys(reglas).forEach((id) => {
@@ -151,7 +105,6 @@ if (form && email && password && botonSubmit) {
 
         campo.addEventListener('blur', () => validarCampo(id));
         campo.addEventListener('input', () => {
-            ocultarAvisoCuentaCreada();
             ocultarAlertaLogin();
             if (campo.getAttribute('aria-invalid') === 'true') validarCampo(id);
         });
@@ -159,7 +112,6 @@ if (form && email && password && botonSubmit) {
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        ocultarAvisoCuentaCreada();
         ocultarAlertaLogin();
 
         const invalidos = Object.keys(reglas).filter((id) => !validarCampo(id));
