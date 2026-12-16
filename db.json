@@ -6,43 +6,21 @@
       "fechaNacimiento": "2004-01-09",
       "email": "1andresrojas0@gmail.com",
       "telefono": "3224698875",
-      "password": "noseasapo123",
+      "password": "8e25808ec323bf526a9351883cb3f0ac4aabec3fafc77f00e859c133657790ef",
       "aceptaTerminos": true,
       "creadoEn": "2026-12-11T21:40:55.072Z",
       "id": "Z6bmvi8WslA"
     },
     {
       "nombre": "samuel",
-      "documento": "1050105405",
-      "fechaNacimiento": "2004-06-19",
+      "documento": "1045984492",
+      "fechaNacimiento": "2003-11-05",
       "email": "samuel@gmail.com",
-      "telefono": "3116981486",
-      "password": "holacomovas123",
+      "telefono": "3119849396",
+      "password": "5920aba215d713e9ba08357f80df07e270e00d36a284ea5f17c7ddefd57ea3df",
       "aceptaTerminos": true,
-      "creadoEn": "2026-12-15T20:11:51.715Z",
-      "id": "n1o6PpzeycI"
-    },
-    {
-      "nombre": "prueba",
-      "documento": "1234567890",
-      "fechaNacimiento": "2003-06-26",
-      "email": "prueba@gmail.com",
-      "telefono": "3126789345",
-      "password": "prueba1234",
-      "aceptaTerminos": true,
-      "creadoEn": "2026-12-15T21:12:20.027Z",
-      "id": "6Hbm-epAm3g"
-    },
-    {
-      "nombre": "samuel",
-      "documento": "1234509876",
-      "fechaNacimiento": "2001-01-17",
-      "email": "samuel17@gmail.com",
-      "telefono": "3113456874",
-      "password": "holacomova1234",
-      "aceptaTerminos": true,
-      "creadoEn": "2026-12-15T21:25:35.038Z",
-      "id": "7Ei1WsW7Bgc"
+      "creadoEn": "2026-12-16T21:38:03.973Z",
+      "id": "LZ1nqFYrZyU"
     }
   ],
   "movimientos": [
@@ -191,6 +169,30 @@
       "saldo": 0,
       "usuarioId": "7Ei1WsW7Bgc",
       "id": "R2aag2lzjAc"
+    },
+    {
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 1000000,
+      "usuarioId": "LZ1nqFYrZyU",
+      "id": "qqS5KgLBqz8"
+    },
+    {
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 0,
+      "usuarioId": "LZ1nqFYrZyU",
+      "id": "Q2jMliOCW_c"
+    },
+    {
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 0,
+      "usuarioId": "LZ1nqFYrZyU",
+      "id": "H3h12xBhQ8I"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -104,6 +104,19 @@ function avisar(icono, titulo, texto) {
     });
 }
 
+async function generarHashSHA256(valor) {
+    if (!globalThis.crypto || !globalThis.crypto.subtle) {
+        throw new Error('La API Web Crypto no está disponible. Abre el proyecto mediante localhost o HTTPS.');
+    }
+
+    const datos = new TextEncoder().encode(valor);
+    const resumen = await crypto.subtle.digest('SHA-256', datos);
+
+    return Array.from(new Uint8Array(resumen), (byte) =>
+        byte.toString(16).padStart(2, '0')
+    ).join('');
+}
+
 async function consultarUsuarios() {
     const respuesta = await fetch(API_USUARIOS);
 
@@ -179,13 +192,15 @@ form.addEventListener('submit', async (event) => {
             return;
         }
 
+        const passwordHash = await generarHashSHA256(password.value);
+
         await crearUsuarioConCuentas({
             nombre: document.getElementById('nombre').value.trim(),
             documento,
             fechaNacimiento: fecha.value,
             email,
             telefono: document.getElementById('telefono').value.replace(/\s/g, ''),
-            password: password.value,
+            password: passwordHash,
             aceptaTerminos: terminos.checked,
             creadoEn: new Date().toISOString()
         });
@@ -194,7 +209,10 @@ form.addEventListener('submit', async (event) => {
         window.location.href = form.getAttribute('action') || 'login.html';
     } catch (error) {
         console.error('Error al registrar el usuario:', error);
-        avisar('error', 'No pudimos crear tu cuenta', 'No fue posible conectarnos con el servidor. Verifica que JSON Server esté activo e inténtalo de nuevo.');
+        const mensaje = error.message.includes('Web Crypto')
+            ? error.message
+            : 'No fue posible conectarnos con el servidor. Verifica que JSON Server esté activo e inténtalo de nuevo.';
+        avisar('error', 'No pudimos crear tu cuenta', mensaje);
     } finally {
         if (botonSubmit) {
             botonSubmit.disabled = false;
