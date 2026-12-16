@@ -17,6 +17,19 @@ const reglas = {
     password: (v) => v.length >= LONGITUD_MINIMA_PASSWORD ? '' : `La contraseña debe tener mínimo ${LONGITUD_MINIMA_PASSWORD} caracteres.`
 };
 
+async function generarHashSHA256(valor) {
+    if (!globalThis.crypto || !globalThis.crypto.subtle) {
+        throw new Error('La API Web Crypto no está disponible. Abre el proyecto mediante localhost o HTTPS.');
+    }
+
+    const datos = new TextEncoder().encode(valor);
+    const resumen = await crypto.subtle.digest('SHA-256', datos);
+
+    return Array.from(new Uint8Array(resumen), (byte) =>
+        byte.toString(16).padStart(2, '0')
+    ).join('');
+}
+
 function mostrarAlertaLogin(mensaje) {
     if (!form || !botonSubmit) return;
 
@@ -112,7 +125,9 @@ async function verificarCredenciales(correoIngresado, passwordIngresada) {
         return { ok: false, motivo: 'correo_no_existe' };
     }
 
-    if (usuarioPorCorreo.password !== passwordIngresada) {
+    const passwordHash = await generarHashSHA256(passwordIngresada);
+
+    if (usuarioPorCorreo.password !== passwordHash) {
         return { ok: false, motivo: 'password_incorrecta' };
     }
 
@@ -195,7 +210,9 @@ if (form && email && password && botonSubmit) {
             window.location.replace(destino);
         } catch (error) {
             console.error('Error al verificar credenciales:', error);
-            mostrarAlertaLogin('No pudimos conectarnos con el servidor. Verifica que JSON Server esté activo.');
+            mostrarAlertaLogin(error.message.includes('Web Crypto')
+                ? error.message
+                : 'No pudimos conectarnos con el servidor. Verifica que JSON Server esté activo.');
         } finally {
             botonSubmit.disabled = false;
             botonSubmit.textContent = textoOriginalBoton;
