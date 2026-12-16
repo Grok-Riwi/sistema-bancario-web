@@ -1,3 +1,5 @@
+import { generarHashSHA256 } from './hash.js';
+
 const form = document.getElementById('form-registro');
 const fecha = document.getElementById('fecha-nacimiento');
 const password = document.getElementById('password');
@@ -6,12 +8,21 @@ const confirmar = document.getElementById('confirmar-password');
 const API_USUARIOS = 'http://localhost:3000/usuarios';
 const API_CUENTAS = 'http://localhost:3000/cuentas';
 const EDAD_MINIMA = 18;
+const PAGINA_EXITO = 'registro-exitoso.html';
+const CLAVE_REGISTRO_EXITOSO = 'nova:registro-exitoso';
+const VIGENCIA_MARCA_MS = 5000;
 const botonSubmit = form.querySelector('button[type="submit"]');
 const CUENTAS_INICIALES = [
     { tipo: 'Cuenta principal', nombre: 'Cuenta de ahorros', numero: '4821', saldo: 1000000 },
     { tipo: 'Cuenta secundaria', nombre: 'Cuenta de ahorros', numero: '7291', saldo: 0 },
     { tipo: 'Cuenta de gastos', nombre: 'Cuenta de uso diario', numero: '1932', saldo: 0 }
 ];
+// Si la página se recargó justo después de crear la cuenta (por ejemplo, por
+// Live Server al cambiar db.json), seguir hacia la página de éxito.
+if (Date.now() - Number(sessionStorage.getItem(CLAVE_REGISTRO_EXITOSO)) < VIGENCIA_MARCA_MS) {
+    window.location.replace(PAGINA_EXITO);
+}
+
 const dosDigitos = (n) => String(n).padStart(2, '0');
 const hoy = new Date();
 fecha.max = `${hoy.getFullYear()}-${dosDigitos(hoy.getMonth() + 1)}-${dosDigitos(hoy.getDate())}`;
@@ -104,19 +115,6 @@ function avisar(icono, titulo, texto) {
     });
 }
 
-async function generarHashSHA256(valor) {
-    if (!globalThis.crypto || !globalThis.crypto.subtle) {
-        throw new Error('La API Web Crypto no está disponible. Abre el proyecto mediante localhost o HTTPS.');
-    }
-
-    const datos = new TextEncoder().encode(valor);
-    const resumen = await crypto.subtle.digest('SHA-256', datos);
-
-    return Array.from(new Uint8Array(resumen), (byte) =>
-        byte.toString(16).padStart(2, '0')
-    ).join('');
-}
-
 async function consultarUsuarios() {
     const respuesta = await fetch(API_USUARIOS);
 
@@ -205,8 +203,11 @@ form.addEventListener('submit', async (event) => {
             creadoEn: new Date().toISOString()
         });
 
-        await avisar('success', '¡Cuenta creada!', 'Ahora puedes iniciar sesión con tus datos.');
-        window.location.href = form.getAttribute('action') || 'login.html';
+        // Cuenta creada: se redirige de inmediato a una página propia con el aviso y un
+        // botón al login. La marca hace que, si la página se recarga antes de salir,
+        // igual termine en la página de éxito.
+        sessionStorage.setItem(CLAVE_REGISTRO_EXITOSO, String(Date.now()));
+        window.location.replace(PAGINA_EXITO);
     } catch (error) {
         console.error('Error al registrar el usuario:', error);
         const mensaje = error.message.includes('Web Crypto')

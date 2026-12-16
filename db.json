@@ -1,32 +1,152 @@
 {
   "usuarios": [
     {
-      "nombre": "Andres Rojas",
-      "documento": "1039678290",
-      "fechaNacimiento": "2004-01-09",
-      "email": "1andresrojas0@gmail.com",
-      "telefono": "3224698875",
-      "password": "8e25808ec323bf526a9351883cb3f0ac4aabec3fafc77f00e859c133657790ef",
+      "id": "demo-1",
+      "nombre": "Usuario Demo",
+      "documento": "1000000001",
+      "fechaNacimiento": "1990-01-01",
+      "email": "demo@nova.example",
+      "telefono": "3000000000",
+      "password": "0139815934c04f0c77e45c53a820eebd22390537f9ea89c55ecad2341cf1a9e1",
       "aceptaTerminos": true,
-      "creadoEn": "2026-12-11T21:40:55.072Z",
-      "id": "Z6bmvi8WslA"
+      "creadoEn": "2026-01-01T00:00:00.000Z"
     },
     {
-      "nombre": "samuel",
-      "documento": "1045984492",
-      "fechaNacimiento": "2003-11-05",
-      "email": "samuel@gmail.com",
-      "telefono": "3119849396",
-      "password": "5920aba215d713e9ba08357f80df07e270e00d36a284ea5f17c7ddefd57ea3df",
+      "id": "demo-2",
+      "nombre": "Laura Demo",
+      "documento": "1000000002",
+      "fechaNacimiento": "1992-03-15",
+      "email": "laura@nova.example",
+      "telefono": "3000000001",
+      "password": "0139815934c04f0c77e45c53a820eebd22390537f9ea89c55ecad2341cf1a9e1",
       "aceptaTerminos": true,
-      "creadoEn": "2026-12-16T21:38:03.973Z",
-      "id": "LZ1nqFYrZyU"
+      "creadoEn": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "nombre": "prueba",
+      "documento": "1234567890",
+      "fechaNacimiento": "1982-10-13",
+      "email": "prueba@gmail.com",
+      "telefono": "3116453287",
+      "password": "66db84d7882ef2321e453772d227c4e4e9a53c96131aac8e6549342dd97b3203",
+      "aceptaTerminos": true,
+      "creadoEn": "2026-12-16T22:25:20.315Z",
+      "id": "MPmp3bdtK2I"
+    },
+    {
+      "nombre": "thomaz",
+      "documento": "1025443567",
+      "fechaNacimiento": "1998-01-25",
+      "email": "thomas@gmail.com",
+      "telefono": "3005154789",
+      "password": "a6c851c1e48aa842fb48bbfcfb52c8e991ae8196c00ae62a6fd015acc8dbd4b5",
+      "aceptaTerminos": true,
+      "creadoEn": "2026-12-16T22:34:46.398Z",
+      "id": "nUuZBt-TPVE"
+    }
+  ],
+  "cuentas": [
+    {
+      "id": "cta-1-4821",
+      "usuarioId": "demo-1",
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 5800000
+    },
+    {
+      "id": "cta-1-7291",
+      "usuarioId": "demo-1",
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 2000000
+    },
+    {
+      "id": "cta-1-1932",
+      "usuarioId": "demo-1",
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 650000
+    },
+    {
+      "id": "cta-2-4821",
+      "usuarioId": "demo-2",
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 1200000
+    },
+    {
+      "id": "cta-2-7291",
+      "usuarioId": "demo-2",
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 300000
+    },
+    {
+      "id": "cta-2-1932",
+      "usuarioId": "demo-2",
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 0
+    },
+    {
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 0,
+      "usuarioId": "MPmp3bdtK2I",
+      "id": "degsRbQJm-w"
+    },
+    {
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 500000,
+      "usuarioId": "MPmp3bdtK2I",
+      "id": "vnD6M2z121k"
+    },
+    {
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 0,
+      "usuarioId": "MPmp3bdtK2I",
+      "id": "tHOSi-p77Q4"
+    },
+    {
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 1500000,
+      "usuarioId": "nUuZBt-TPVE",
+      "id": "fkrWQ8pxm-4"
+    },
+    {
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 0,
+      "usuarioId": "nUuZBt-TPVE",
+      "id": "HZgtZfzsUGM"
+    },
+    {
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 0,
+      "usuarioId": "nUuZBt-TPVE",
+      "id": "wuBU0-tvsfk"
     }
   ],
   "movimientos": [
     {
       "id": "1",
-      "usuarioId": "Z6bmvi8WslA",
+      "usuarioId": "demo-1",
       "descripcion": "Transferencia recibida",
       "fecha": "2026-12-11T15:30:00",
       "tipo": "ingreso",
@@ -34,7 +154,7 @@
     },
     {
       "id": "2",
-      "usuarioId": "Z6bmvi8WslA",
+      "usuarioId": "demo-1",
       "descripcion": "Pago de servicios",
       "fecha": "2026-12-10T12:20:00",
       "tipo": "egreso",
@@ -42,157 +162,87 @@
     },
     {
       "id": "3",
-      "usuarioId": "Z6bmvi8WslA",
-      "descripcion": "Consignación bancaria",
-      "fecha": "2026-12-09T10:15:00",
-      "tipo": "ingreso",
-      "valor": 800000
+      "usuarioId": "demo-1",
+      "descripcion": "Compra en supermercado",
+      "fecha": "2026-12-09T18:45:00",
+      "tipo": "egreso",
+      "valor": 85000
     },
     {
       "id": "4",
-      "usuarioId": "Z6bmvi8WslA",
-      "descripcion": "Compra en supermercado",
-      "fecha": "2026-12-08T16:40:00",
-      "tipo": "egreso",
-      "valor": 95000
+      "usuarioId": "demo-1",
+      "descripcion": "Depósito en efectivo",
+      "fecha": "2026-12-08T10:00:00",
+      "tipo": "ingreso",
+      "valor": 300000
     },
     {
       "id": "5",
-      "usuarioId": "Z6bmvi8WslA",
-      "descripcion": "Retiro en cajero",
-      "fecha": "2026-12-07T09:00:00",
+      "usuarioId": "demo-1",
+      "descripcion": "Suscripción mensual",
+      "fecha": "2026-12-07T09:15:00",
       "tipo": "egreso",
-      "valor": 200000
+      "valor": 35000
     },
     {
       "id": "6",
-      "usuarioId": "Z6bmvi8WslA",
-      "descripcion": "Transferencia enviada",
-      "fecha": "2026-12-06T14:30:00",
+      "usuarioId": "demo-1",
+      "descripcion": "Pago de nómina",
+      "fecha": "2026-12-05T08:00:00",
+      "tipo": "ingreso",
+      "valor": 2500000
+    },
+    {
+      "id": "7",
+      "usuarioId": "demo-2",
+      "descripcion": "Pago de nómina",
+      "fecha": "2026-12-05T08:00:00",
+      "tipo": "ingreso",
+      "valor": 1500000
+    },
+    {
+      "id": "8",
+      "usuarioId": "demo-2",
+      "descripcion": "Compra en tienda",
+      "fecha": "2026-12-06T16:10:00",
       "tipo": "egreso",
-      "valor": 50000
-    }
-  ],
-  "cuentas": [
-    {
-      "id": "cta-4821",
-      "usuarioId": "Z6bmvi8WslA",
-      "tipo": "Cuenta principal",
-      "nombre": "Cuenta de ahorros",
-      "numero": "4821",
-      "saldo": 5800000
+      "valor": 300000
     },
     {
-      "id": "cta-7291",
-      "usuarioId": "Z6bmvi8WslA",
-      "tipo": "Cuenta secundaria",
-      "nombre": "Cuenta de ahorros",
-      "numero": "7291",
-      "saldo": 2000000
+      "usuarioId": "MPmp3bdtK2I",
+      "descripcion": "esto es una prueba",
+      "fecha": "2026-12-16T22:30:02.592Z",
+      "tipo": "egreso",
+      "cuentaNumero": "4821",
+      "valor": 1000000,
+      "id": "K10e3CtNQ9Y"
     },
     {
-      "id": "cta-1932",
-      "usuarioId": "Z6bmvi8WslA",
-      "tipo": "Cuenta de gastos",
-      "nombre": "Cuenta de uso diario",
-      "numero": "1932",
-      "saldo": 650000
+      "usuarioId": "MPmp3bdtK2I",
+      "descripcion": "Transferencia desde tu cuenta •••• 4821: esto es una prueba",
+      "fecha": "2026-12-16T22:30:02.592Z",
+      "tipo": "ingreso",
+      "cuentaNumero": "7291",
+      "valor": 1000000,
+      "id": "Z2Og4k9CfTg"
     },
     {
-      "tipo": "Cuenta principal",
-      "nombre": "Cuenta de ahorros",
-      "numero": "4821",
-      "saldo": 1000000,
-      "usuarioId": "n1o6PpzeycI",
-      "id": "AuZqVAvtSac"
+      "usuarioId": "MPmp3bdtK2I",
+      "descripcion": "prueba",
+      "fecha": "2026-12-16T22:36:24.292Z",
+      "tipo": "egreso",
+      "cuentaNumero": "7291",
+      "valor": 500000,
+      "id": "GarqxBJ_Rok"
     },
     {
-      "tipo": "Cuenta secundaria",
-      "nombre": "Cuenta de ahorros",
-      "numero": "7291",
-      "saldo": 0,
-      "usuarioId": "n1o6PpzeycI",
-      "id": "DCwexPQODE8"
-    },
-    {
-      "tipo": "Cuenta de gastos",
-      "nombre": "Cuenta de uso diario",
-      "numero": "1932",
-      "saldo": 0,
-      "usuarioId": "n1o6PpzeycI",
-      "id": "bnjSUyAAPw0"
-    },
-    {
-      "tipo": "Cuenta principal",
-      "nombre": "Cuenta de ahorros",
-      "numero": "4821",
-      "saldo": 1000000,
-      "usuarioId": "6Hbm-epAm3g",
-      "id": "g0YLSRADFSI"
-    },
-    {
-      "tipo": "Cuenta secundaria",
-      "nombre": "Cuenta de ahorros",
-      "numero": "7291",
-      "saldo": 0,
-      "usuarioId": "6Hbm-epAm3g",
-      "id": "svWUeQ_62yk"
-    },
-    {
-      "tipo": "Cuenta de gastos",
-      "nombre": "Cuenta de uso diario",
-      "numero": "1932",
-      "saldo": 0,
-      "usuarioId": "6Hbm-epAm3g",
-      "id": "13uxPqVPTTQ"
-    },
-    {
-      "tipo": "Cuenta principal",
-      "nombre": "Cuenta de ahorros",
-      "numero": "4821",
-      "saldo": 1000000,
-      "usuarioId": "7Ei1WsW7Bgc",
-      "id": "AzlkusHwWtA"
-    },
-    {
-      "tipo": "Cuenta secundaria",
-      "nombre": "Cuenta de ahorros",
-      "numero": "7291",
-      "saldo": 0,
-      "usuarioId": "7Ei1WsW7Bgc",
-      "id": "QBAN-he83Rw"
-    },
-    {
-      "tipo": "Cuenta de gastos",
-      "nombre": "Cuenta de uso diario",
-      "numero": "1932",
-      "saldo": 0,
-      "usuarioId": "7Ei1WsW7Bgc",
-      "id": "R2aag2lzjAc"
-    },
-    {
-      "tipo": "Cuenta principal",
-      "nombre": "Cuenta de ahorros",
-      "numero": "4821",
-      "saldo": 1000000,
-      "usuarioId": "LZ1nqFYrZyU",
-      "id": "qqS5KgLBqz8"
-    },
-    {
-      "tipo": "Cuenta secundaria",
-      "nombre": "Cuenta de ahorros",
-      "numero": "7291",
-      "saldo": 0,
-      "usuarioId": "LZ1nqFYrZyU",
-      "id": "Q2jMliOCW_c"
-    },
-    {
-      "tipo": "Cuenta de gastos",
-      "nombre": "Cuenta de uso diario",
-      "numero": "1932",
-      "saldo": 0,
-      "usuarioId": "LZ1nqFYrZyU",
-      "id": "H3h12xBhQ8I"
+      "usuarioId": "nUuZBt-TPVE",
+      "descripcion": "Transferencia recibida de prueba: prueba",
+      "fecha": "2026-12-16T22:36:24.292Z",
+      "tipo": "ingreso",
+      "cuentaNumero": "4821",
+      "valor": 500000,
+      "id": "sxDanq6Xs2c"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

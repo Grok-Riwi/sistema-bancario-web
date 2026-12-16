@@ -107,7 +107,7 @@
                 </a>
             </div>
 
-                        <!-- Si logout.js no cargara, ?cerrar=1 hace que el login cierre la sesión. -->
+            <!-- Si logout.js no cargara, ?cerrar=1 hace que el login cierre la sesión. -->
             <a href="login.html?cerrar=1"
                id="btn-logout"
                class="sidebar-link mt-5 text-red-500">
@@ -308,41 +308,27 @@
 
                 </div>
 
-                <form action="#" method="get" class="grid md:grid-cols-2 gap-6">
+                <form id="form-transferencia" class="grid md:grid-cols-2 gap-6">
 
                     <div>
 
-                        <label class="block text-sm font-semibold mb-2">
+                        <label for="transferencia-origen" class="block text-sm font-semibold mb-2">
                             Cuenta de origen
                         </label>
 
-                        <select name="cuenta_origen" class="input-field" required>
-
+                        <select id="transferencia-origen" name="cuenta_origen" class="input-field" required>
                             <option value="">Selecciona una cuenta</option>
-
-                            <option value="4821">
-                                Cuenta principal - $5.800.000
-                            </option>
-
-                            <option value="7291">
-                                Cuenta secundaria - $2.000.000
-                            </option>
-
-                            <option value="1932">
-                                Cuenta de gastos - $650.000
-                            </option>
-
                         </select>
 
                     </div>
 
                     <div>
 
-                        <label class="block text-sm font-semibold mb-2">
+                        <label for="transferencia-tipo" class="block text-sm font-semibold mb-2">
                             Tipo de transferencia
                         </label>
 
-                        <select name="tipo" class="input-field" required>
+                        <select id="transferencia-tipo" name="tipo" class="input-field" required>
 
                             <option value="">Selecciona una opción</option>
 
@@ -360,47 +346,55 @@
 
                     <div>
 
-                        <label class="block text-sm font-semibold mb-2">
+                        <label for="transferencia-destino" class="block text-sm font-semibold mb-2">
                             Número de cuenta destino
                         </label>
 
                         <input
                             type="text"
+                            id="transferencia-destino"
                             name="destino"
                             class="input-field"
-                            placeholder="Número de cuenta"
+                            placeholder="Ej. 7291"
+                            inputmode="numeric"
+                            pattern="[0-9]{4,20}"
+                            maxlength="20"
+                            title="Solo números, mínimo 4 dígitos"
                             required>
 
                     </div>
 
                     <div>
 
-                        <label class="block text-sm font-semibold mb-2">
+                        <label for="transferencia-destinatario" class="block text-sm font-semibold mb-2">
                             Nombre del destinatario
                         </label>
 
                         <input
                             type="text"
+                            id="transferencia-destinatario"
                             name="destinatario"
                             class="input-field"
                             placeholder="Nombre completo"
+                            maxlength="60"
                             required>
 
                     </div>
 
                     <div>
 
-                        <label class="block text-sm font-semibold mb-2">
+                        <label for="transferencia-monto" class="block text-sm font-semibold mb-2">
                             Valor a transferir (COP)
                         </label>
 
                         <input
                             type="number"
+                            id="transferencia-monto"
                             name="monto"
                             class="input-field"
                             placeholder="Ej. 150000"
                             min="1"
-                            max="5800000"
+                            max="50000000"
                             step="1"
                             required>
 
@@ -408,12 +402,13 @@
 
                     <div>
 
-                        <label class="block text-sm font-semibold mb-2">
+                        <label for="transferencia-descripcion" class="block text-sm font-semibold mb-2">
                             Descripción
                         </label>
 
                         <input
                             type="text"
+                            id="transferencia-descripcion"
                             name="descripcion"
                             class="input-field"
                             placeholder="Motivo de la transferencia"
@@ -432,11 +427,16 @@
                             <p class="text-xs text-gray-500 mt-2">
                                 Antes de realizar una transferencia, verifica
                                 los datos del destinatario y el valor de la operación.
+                                Para enviar a otra persona, el número de cuenta debe
+                                coincidir con el nombre del destinatario. Máximo por
+                                transferencia: $50.000.000.
                             </p>
 
                         </div>
 
                     </div>
+
+                    <div id="transferencia-mensaje" role="status" class="md:col-span-2 hidden text-sm rounded-xl p-4"></div>
 
                     <div class="md:col-span-2 flex flex-col sm:flex-row justify-end gap-3">
 
@@ -445,7 +445,7 @@
                             Limpiar
                         </button>
 
-                        <button type="submit" class="btn-primary">
+                        <button type="submit" id="btn-continuar-transferencia" class="btn-primary">
                             Continuar transferencia →
                         </button>
 
@@ -502,6 +502,7 @@
                             class="input-field"
                             placeholder="Ej. 250000"
                             min="1"
+                            max="50000000"
                             step="1"
                             required>
 
@@ -523,7 +524,7 @@
 
                     </div>
 
-                    <div id="deposito-mensaje" class="md:col-span-2 hidden text-sm rounded-xl p-4"></div>
+                    <div id="deposito-mensaje" role="status" class="md:col-span-2 hidden text-sm rounded-xl p-4"></div>
 
                     <div class="md:col-span-2 flex flex-col sm:flex-row justify-end gap-3">
 
@@ -574,6 +575,132 @@
             © 2026 Nova Finance. Todos los derechos reservados.
         </footer>
 
+            <section id="perfil" class="mb-10 mt-10">
+
+            <div class="card">
+
+                <div class="mb-7">
+                    <h2 class="text-xl font-bold">
+                        Mi perfil
+                    </h2>
+
+                    <p class="text-sm text-gray-400 mt-2">
+                        Los datos con los que te registraste.
+                    </p>
+                </div>
+
+                <dl class="grid md:grid-cols-2 gap-6">
+
+                    <div>
+                        <dt class="text-xs font-semibold text-gray-400 uppercase">Nombre completo</dt>
+                        <dd id="perfil-nombre" class="font-semibold mt-1">—</dd>
+                    </div>
+
+                    <div>
+                        <dt class="text-xs font-semibold text-gray-400 uppercase">Documento</dt>
+                        <dd id="perfil-documento" class="font-semibold mt-1">—</dd>
+                    </div>
+
+                    <div>
+                        <dt class="text-xs font-semibold text-gray-400 uppercase">Correo electrónico</dt>
+                        <dd id="perfil-email" class="font-semibold mt-1 break-all">—</dd>
+                    </div>
+
+                    <div>
+                        <dt class="text-xs font-semibold text-gray-400 uppercase">Celular</dt>
+                        <dd id="perfil-telefono" class="font-semibold mt-1">—</dd>
+                    </div>
+
+                    <div>
+                        <dt class="text-xs font-semibold text-gray-400 uppercase">Fecha de nacimiento</dt>
+                        <dd id="perfil-nacimiento" class="font-semibold mt-1">—</dd>
+                    </div>
+
+                    <div>
+                        <dt class="text-xs font-semibold text-gray-400 uppercase">Cliente desde</dt>
+                        <dd id="perfil-desde" class="font-semibold mt-1">—</dd>
+                    </div>
+
+                </dl>
+
+            </div>
+
+        </section>
+
+        <section id="seguridad" class="mb-10">
+
+            <div class="card">
+
+                <div class="mb-7">
+                    <h2 class="text-xl font-bold">
+                        Seguridad
+                    </h2>
+
+                    <p class="text-sm text-gray-400 mt-2">
+                        Cambia tu contraseña. Debe tener mínimo 8 caracteres, con letras y números.
+                    </p>
+                </div>
+
+                <form id="form-password" class="grid md:grid-cols-2 gap-6">
+
+                    <div class="md:col-span-2">
+                        <label for="password-actual" class="block text-sm font-semibold mb-2">
+                            Contraseña actual
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password-actual"
+                            name="actual"
+                            class="input-field"
+                            autocomplete="current-password"
+                            required>
+                    </div>
+
+                    <div>
+                        <label for="password-nueva" class="block text-sm font-semibold mb-2">
+                            Nueva contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password-nueva"
+                            name="nueva"
+                            class="input-field"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required>
+                    </div>
+
+                    <div>
+                        <label for="password-confirmar" class="block text-sm font-semibold mb-2">
+                            Confirmar nueva contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password-confirmar"
+                            name="confirmar"
+                            class="input-field"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required>
+                    </div>
+
+                    <div id="password-mensaje" role="status" class="md:col-span-2 hidden text-sm rounded-xl p-4"></div>
+
+                    <div class="md:col-span-2 flex justify-end">
+                        <button type="submit" id="btn-cambiar-password" class="btn-primary">
+                            Cambiar contraseña
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
     </main>
 
 </div>
@@ -581,6 +708,8 @@
 <script type="module" src="../js/saldo.js"></script>
 <script type="module" src="../js/movimiento.js"></script>
 <script type="module" src="../js/depositos.js"></script>
+<script type="module" src="../js/transferencias.js"></script>
+<script type="module" src="../js/perfil.js"></script>
 
 </body>
 
