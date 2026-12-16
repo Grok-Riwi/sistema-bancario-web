@@ -9,9 +9,9 @@
  * Prueba rápida con un mock (consola del navegador, sirviendo el proyecto por HTTP):
  *
  *   const sesion = await import('/js/session.js');
- *   sesion.guardarSesion({ id: 1, nombre: 'Carlos Rodríguez', email: 'carlos@ejemplo.com' });
+ *   sesion.guardarSesion({ id: 1, nombre: 'Ana Pérez', email: 'ana@ejemplo.com' });
  *   sesion.estaAutenticado();     // true
- *   sesion.obtenerSesion();       // { id: 1, nombre: 'Carlos Rodríguez', email: '...' }
+ *   sesion.obtenerSesion();       // { id: 1, nombre: 'Ana Pérez', email: '...' }
  *   sesion.cerrarSesionStorage(); // true
  *   sesion.estaAutenticado();     // false
  */
