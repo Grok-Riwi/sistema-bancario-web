@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "start": "json-server db.json --static ."
+    "start": "node ./node_modules/json-server/lib/bin.js db.json --static ."
   },
   "dependencies": {
     "json-server": "^1.0.0-beta.15"

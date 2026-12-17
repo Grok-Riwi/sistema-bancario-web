@@ -10,6 +10,7 @@ import {
 import { mostrarMensaje } from './mensajes.js';
 
 const API_MOVIMIENTOS = 'http://localhost:3000/movimientos';
+let depositoEnProceso = false;
 
 const btnAccesoRapidoDepositos = document.getElementById('btn-acceso-rapido-depositos');
 const seccionDepositos = document.getElementById('depositos');
@@ -57,6 +58,8 @@ function validarMonto(valor) {
 async function registrarDeposito(evento) {
     evento.preventDefault();
 
+    if (depositoEnProceso) return;
+
     const usuario = obtenerSesion();
     if (!usuario || !usuario.id) {
         mostrarMensaje(contenedorMensaje, 'No hay una sesión activa válida para realizar el depósito.', true);
@@ -71,7 +74,12 @@ async function registrarDeposito(evento) {
         return;
     }
 
-    const cuenta = selectCuenta && selectCuenta.value ? selectCuenta.value : '4821';
+    const cuenta = selectCuenta ? selectCuenta.value : '';
+    if (!cuenta) {
+        mostrarMensaje(contenedorMensaje, 'Selecciona una cuenta de destino.', true);
+        if (selectCuenta) selectCuenta.focus();
+        return;
+    }
     const descripcionLimpia = inputDescripcion ? inputDescripcion.value.trim() : '';
     const descripcion = descripcionLimpia || `Depósito en cuenta •••• ${cuenta}`;
 
@@ -85,6 +93,7 @@ async function registrarDeposito(evento) {
     };
 
     try {
+        depositoEnProceso = true;
         if (btnConfirmarDeposito) {
             btnConfirmarDeposito.disabled = true;
         }
@@ -120,9 +129,31 @@ async function registrarDeposito(evento) {
         console.error('Error en depósito:', error);
         mostrarMensaje(contenedorMensaje, 'No se pudo registrar el depósito. Verifica que json-server esté activo.', true);
     } finally {
+        depositoEnProceso = false;
         if (btnConfirmarDeposito) {
             btnConfirmarDeposito.disabled = false;
         }
+    }
+}
+
+async function cargarCuentasDeposito() {
+    if (!selectCuenta) return;
+    const usuario = obtenerSesion();
+    if (!usuario || !usuario.id) return;
+
+    try {
+        const cuentas = await obtenerCuentas(usuario.id);
+        const opciones = [new Option('Selecciona una cuenta', '')];
+        cuentas.forEach((cuenta) => {
+            const nombre = cuenta.tipo || cuenta.nombre || 'Cuenta';
+            opciones.push(new Option(`${nombre} (•••• ${cuenta.numero})`, String(cuenta.numero)));
+        });
+        selectCuenta.replaceChildren(...opciones);
+        selectCuenta.disabled = cuentas.length === 0;
+    } catch (error) {
+        console.error('No se pudieron cargar las cuentas para depósito:', error);
+        selectCuenta.replaceChildren(new Option('No fue posible cargar tus cuentas', ''));
+        selectCuenta.disabled = true;
     }
 }
 
@@ -133,3 +164,5 @@ if (btnAccesoRapidoDepositos) {
 if (formDeposito) {
     formDeposito.addEventListener('submit', registrarDeposito);
 }
+
+cargarCuentasDeposito();
