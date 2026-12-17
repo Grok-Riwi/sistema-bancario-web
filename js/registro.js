@@ -141,13 +141,20 @@ async function enviarJson(url, datos) {
 
 async function crearUsuarioConCuentas(datosUsuario) {
     const usuario = await enviarJson(API_USUARIOS, datosUsuario);
+    const cuentasCreadas = [];
 
     try {
         for (const cuenta of CUENTAS_INICIALES) {
-            await enviarJson(API_CUENTAS, { ...cuenta, usuarioId: usuario.id });
+            const creada = await enviarJson(API_CUENTAS, { ...cuenta, usuarioId: usuario.id });
+            cuentasCreadas.push(creada.id);
         }
     } catch (error) {
-        await fetch(`${API_USUARIOS}/${encodeURIComponent(usuario.id)}`, { method: 'DELETE' }).catch(() => {});
+        // JSON Server no ofrece transacciones: limpiar cada recurso creado para
+        // evitar usuarios o cuentas huérfanas si falla una de las escrituras.
+        await Promise.all(cuentasCreadas.map((id) =>
+            fetch(`${API_CUENTAS}/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => null)
+        ));
+        await fetch(`${API_USUARIOS}/${encodeURIComponent(usuario.id)}`, { method: 'DELETE' }).catch(() => null);
         throw error;
     }
 
