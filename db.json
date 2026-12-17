@@ -43,6 +43,17 @@
       "aceptaTerminos": true,
       "creadoEn": "2026-12-16T22:34:46.398Z",
       "id": "nUuZBt-TPVE"
+    },
+    {
+      "nombre": "patiño",
+      "documento": "1234509876",
+      "fechaNacimiento": "2002-10-12",
+      "email": "patino@gmail.com",
+      "telefono": "3119859684",
+      "password": "6fe40bf28575a3b59edc8498bc0f179a83e6762a72b2edad98b1dedad2e9b651",
+      "aceptaTerminos": true,
+      "creadoEn": "2026-12-17T00:53:15.670Z",
+      "id": "R3B5sHpJOo0"
     }
   ],
   "cuentas": [
@@ -76,7 +87,7 @@
       "tipo": "Cuenta principal",
       "nombre": "Cuenta de ahorros",
       "numero": "4821",
-      "saldo": 1200000
+      "saldo": 1530000
     },
     {
       "id": "cta-2-7291",
@@ -106,7 +117,7 @@
       "tipo": "Cuenta secundaria",
       "nombre": "Cuenta de ahorros",
       "numero": "7291",
-      "saldo": 500000,
+      "saldo": 170000,
       "usuarioId": "MPmp3bdtK2I",
       "id": "vnD6M2z121k"
     },
@@ -141,6 +152,30 @@
       "saldo": 0,
       "usuarioId": "nUuZBt-TPVE",
       "id": "wuBU0-tvsfk"
+    },
+    {
+      "tipo": "Cuenta principal",
+      "nombre": "Cuenta de ahorros",
+      "numero": "4821",
+      "saldo": 1000000,
+      "usuarioId": "R3B5sHpJOo0",
+      "id": "35r1OcjHCzo"
+    },
+    {
+      "tipo": "Cuenta secundaria",
+      "nombre": "Cuenta de ahorros",
+      "numero": "7291",
+      "saldo": 0,
+      "usuarioId": "R3B5sHpJOo0",
+      "id": "4p6ih0cKLng"
+    },
+    {
+      "tipo": "Cuenta de gastos",
+      "nombre": "Cuenta de uso diario",
+      "numero": "1932",
+      "saldo": 0,
+      "usuarioId": "R3B5sHpJOo0",
+      "id": "FU-6dY-KM3U"
     }
   ],
   "movimientos": [
@@ -243,6 +278,78 @@
       "cuentaNumero": "4821",
       "valor": 500000,
       "id": "sxDanq6Xs2c"
+    },
+    {
+      "usuarioId": "MPmp3bdtK2I",
+      "descripcion": "pruebita",
+      "fecha": "2026-12-17T00:49:37.500Z",
+      "tipo": "egreso",
+      "cuentaNumero": "7291",
+      "valor": 50000,
+      "id": "_Uyjrnatygo"
+    },
+    {
+      "usuarioId": "MPmp3bdtK2I",
+      "descripcion": "Transferencia desde tu cuenta •••• 7291: pruebita",
+      "fecha": "2026-12-17T00:49:37.500Z",
+      "tipo": "ingreso",
+      "cuentaNumero": "1932",
+      "valor": 50000,
+      "id": "oZPI5vd5wJw"
+    },
+    {
+      "usuarioId": "MPmp3bdtK2I",
+      "descripcion": "Por que si",
+      "fecha": "2026-12-17T00:50:36.812Z",
+      "tipo": "egreso",
+      "cuentaNumero": "7291",
+      "valor": 300000,
+      "id": "AMa90EI6Il8"
+    },
+    {
+      "usuarioId": "demo-2",
+      "descripcion": "Transferencia recibida de prueba: Por que si",
+      "fecha": "2026-12-17T00:50:36.812Z",
+      "tipo": "ingreso",
+      "cuentaNumero": "4821",
+      "valor": 300000,
+      "id": "Xw6GiR91Nas"
+    },
+    {
+      "usuarioId": "MPmp3bdtK2I",
+      "descripcion": "por si acaso",
+      "fecha": "2026-12-17T01:11:22.524Z",
+      "tipo": "egreso",
+      "cuentaNumero": "1932",
+      "valor": 30000,
+      "id": "UK9Wiw1iXZM"
+    },
+    {
+      "usuarioId": "demo-2",
+      "descripcion": "Transferencia recibida de prueba: por si acaso",
+      "fecha": "2026-12-17T01:11:22.524Z",
+      "tipo": "ingreso",
+      "cuentaNumero": "4821",
+      "valor": 30000,
+      "id": "i9E04LbAR3c"
+    },
+    {
+      "usuarioId": "MPmp3bdtK2I",
+      "descripcion": "por si las moscas",
+      "fecha": "2026-12-17T01:12:11.286Z",
+      "tipo": "egreso",
+      "cuentaNumero": "1932",
+      "valor": 20000,
+      "id": "cKmA5sSvwH4"
+    },
+    {
+      "usuarioId": "MPmp3bdtK2I",
+      "descripcion": "Transferencia desde tu cuenta •••• 1932: por si las moscas",
+      "fecha": "2026-12-17T01:12:11.286Z",
+      "tipo": "ingreso",
+      "cuentaNumero": "7291",
+      "valor": 20000,
+      "id": "IJNteRCU9rE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
