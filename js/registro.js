@@ -162,6 +162,7 @@ async function crearUsuarioConCuentas(datosUsuario) {
 }
 
 form.addEventListener('submit', async (event) => {
+form.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const invalidos = Object.keys(reglas).filter((id) => !validarCampo(id));
@@ -227,4 +228,6 @@ form.addEventListener('submit', async (event) => {
             botonSubmit.textContent = textoBoton;
         }
     }
+});
+    window.location.href = form.getAttribute('action');
 });
