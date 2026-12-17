@@ -3,8 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GROK-10: si ya hay sesión, ir al dashboard. -->
+    <script type="module">
+        import { redirigirSiAutenticado } from '../js/routeGuard.js';
+        import { cerrarSesionStorage } from '../js/session.js';
+
+        // Llegar con ?cerrar=1 (botón "Cerrar sesión" del dashboard) significa
+        // que el usuario quiere salir: se borra la sesión ANTES de validar,
+        // para que no lo rebote de vuelta al dashboard.
+        if (new URLSearchParams(window.location.search).has('cerrar')) {
+            cerrarSesionStorage();
+            window.history.replaceState(null, '', window.location.pathname);
+        }
+
+        redirigirSiAutenticado();
+    </script>
     <title>Iniciar sesión | Nova Finance</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css">
     <script src="https://cdn.tailwindcss.com"></script>
 
 </head>
@@ -13,11 +29,9 @@
 
     <main class="max-w-6xl w-full grid md:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-xl min-h-[650px]">
 
-        <!-- Panel izquierdo -->
-
         <section class="hidden md:flex flex-col justify-between bg-gradient-to-br from-purple-700 to-indigo-950 p-12 text-white">
 
-            <a href="index.html" class="text-3xl font-extrabold">
+            <a href="../index.html" class="text-3xl font-extrabold">
                 nova.
             </a>
 
@@ -38,11 +52,9 @@
 
         </section>
 
-        <!-- Panel derecho -->
-
         <section class="flex flex-col justify-center p-8 md:p-16">
 
-            <a href="index.html" class="text-2xl font-extrabold text-primary mb-12 md:hidden">
+            <a href="../index.html" class="text-2xl font-extrabold text-primary mb-12 md:hidden">
                 nova.
             </a>
 
@@ -56,15 +68,16 @@
                     Ingresa tus datos para acceder a tu cuenta.
                 </p>
 
-                <form action="dashboard.html" method="get" class="mt-9 space-y-6">
+                <form id="form-login" action="dashboard.html" method="post" class="mt-9 space-y-6">
 
                     <div>
-                        <label class="block text-sm font-semibold mb-2">
+                        <label for="email" class="block text-sm font-semibold mb-2">
                             Correo electrónico
                         </label>
 
                         <input
                             type="email"
+                            id="email"
                             name="email"
                             placeholder="correo@ejemplo.com"
                             class="input-field"
@@ -74,17 +87,18 @@
 
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="text-sm font-semibold">
+                            <label for="password" class="text-sm font-semibold">
                                 Contraseña
                             </label>
 
-                            <a href="#" class="text-primary text-xs font-semibold">
+                            <a href="mailto:soporte@nova.example?subject=Recuperar%20mi%20contrase%C3%B1a" class="text-primary text-xs font-semibold">
                                 ¿Olvidaste tu contraseña?
                             </a>
                         </div>
 
                         <input
                             type="password"
+                            id="password"
                             name="password"
                             placeholder="Ingresa tu contraseña"
                             class="input-field"
@@ -128,5 +142,6 @@
 
     </main>
 
+    <script type="module" src="../js/login.js"></script>
 </body>
 </html>

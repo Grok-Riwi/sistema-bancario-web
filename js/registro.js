@@ -1,12 +1,34 @@
+import { generarHashSHA256 } from './hash.js';
+
 const form = document.getElementById('form-registro');
 const fecha = document.getElementById('fecha-nacimiento');
 const password = document.getElementById('password');
 const confirmar = document.getElementById('confirmar-password');
- 
+
+const API_USUARIOS = 'http://localhost:3000/usuarios';
+const API_CUENTAS = 'http://localhost:3000/cuentas';
 const EDAD_MINIMA = 18;
+const PAGINA_EXITO = 'registro-exitoso.html';
+const CLAVE_REGISTRO_EXITOSO = 'nova:registro-exitoso';
+const VIGENCIA_MARCA_MS = 5000;
+const botonSubmit = form.querySelector('button[type="submit"]');
+const CUENTAS_INICIALES = [
+    { tipo: 'Cuenta principal', nombre: 'Cuenta de ahorros', numero: '4821', saldo: 1000000 },
+    { tipo: 'Cuenta secundaria', nombre: 'Cuenta de ahorros', numero: '7291', saldo: 0 },
+    { tipo: 'Cuenta de gastos', nombre: 'Cuenta de uso diario', numero: '1932', saldo: 0 }
+];
+// Si la página se recargó justo después de crear la cuenta (por ejemplo, por
+// Live Server al cambiar db.json), seguir hacia la página de éxito.
+if (Date.now() - Number(sessionStorage.getItem(CLAVE_REGISTRO_EXITOSO)) < VIGENCIA_MARCA_MS) {
+    window.location.replace(PAGINA_EXITO);
+}
+
 const dosDigitos = (n) => String(n).padStart(2, '0');
 const hoy = new Date();
 fecha.max = `${hoy.getFullYear()}-${dosDigitos(hoy.getMonth() + 1)}-${dosDigitos(hoy.getDate())}`;
+if (!fecha.min) {
+    fecha.min = `${hoy.getFullYear() - 120}-01-01`;
+}
 
 function calcularEdad(fechaNacimiento) {
     const [anio, mes, dia] = fechaNacimiento.split('-').map(Number);
@@ -83,6 +105,63 @@ function mostrarEdad() {
 fecha.addEventListener('input', mostrarEdad);
 mostrarEdad();
 
+function avisar(icono, titulo, texto) {
+    return Swal.fire({
+        icon: icono,
+        title: titulo,
+        text: texto,
+        confirmButtonText: 'Entendido',
+        confirmButtonColor: '#6c35de'
+    });
+}
+
+async function consultarUsuarios() {
+    const respuesta = await fetch(API_USUARIOS);
+
+    if (!respuesta.ok) {
+        throw new Error(`Error al consultar usuarios (${respuesta.status})`);
+    }
+
+    return respuesta.json();
+}
+
+async function enviarJson(url, datos) {
+    const respuesta = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+    });
+
+    if (!respuesta.ok) {
+        throw new Error(`Error al guardar los datos (${respuesta.status})`);
+    }
+
+    return respuesta.json();
+}
+
+async function crearUsuarioConCuentas(datosUsuario) {
+    const usuario = await enviarJson(API_USUARIOS, datosUsuario);
+    const cuentasCreadas = [];
+
+    try {
+        for (const cuenta of CUENTAS_INICIALES) {
+            const creada = await enviarJson(API_CUENTAS, { ...cuenta, usuarioId: usuario.id });
+            cuentasCreadas.push(creada.id);
+        }
+    } catch (error) {
+        // JSON Server no ofrece transacciones: limpiar cada recurso creado para
+        // evitar usuarios o cuentas huérfanas si falla una de las escrituras.
+        await Promise.all(cuentasCreadas.map((id) =>
+            fetch(`${API_CUENTAS}/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => null)
+        ));
+        await fetch(`${API_USUARIOS}/${encodeURIComponent(usuario.id)}`, { method: 'DELETE' }).catch(() => null);
+        throw error;
+    }
+
+    return usuario;
+}
+
+form.addEventListener('submit', async (event) => {
 form.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -94,15 +173,61 @@ form.addEventListener('submit', (event) => {
     }
 
     if (calcularEdad(fecha.value) < EDAD_MINIMA) {
-        Swal.fire({
-            icon: 'info',
-            title: 'No es posible crear la cuenta',
-            text: 'Debes ser mayor de 18 años. Acércate a la oficina más cercana para recibir asesoría.',
-            confirmButtonText: 'Entendido',
-            confirmButtonColor: '#6c35de'
-        });
+        avisar('info', 'No es posible crear la cuenta', 'Debes ser mayor de 18 años. Acércate a la oficina más cercana para recibir asesoría.');
         return;
     }
 
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const documento = document.getElementById('documento').value.trim();
+    const textoBoton = botonSubmit ? botonSubmit.textContent : '';
+
+    if (botonSubmit) {
+        botonSubmit.disabled = true;
+        botonSubmit.textContent = 'Creando cuenta...';
+    }
+
+    try {
+        const usuarios = await consultarUsuarios();
+        const yaExiste = usuarios.some((usuario) =>
+            String(usuario.email || '').trim().toLowerCase() === email ||
+            String(usuario.documento || '').trim() === documento
+        );
+
+        if (yaExiste) {
+            await avisar('error', 'Usuario ya registrado', 'El correo electrónico o documento ya tiene una cuenta activa.');
+            return;
+        }
+
+        const passwordHash = await generarHashSHA256(password.value);
+
+        await crearUsuarioConCuentas({
+            nombre: document.getElementById('nombre').value.trim(),
+            documento,
+            fechaNacimiento: fecha.value,
+            email,
+            telefono: document.getElementById('telefono').value.replace(/\s/g, ''),
+            password: passwordHash,
+            aceptaTerminos: terminos.checked,
+            creadoEn: new Date().toISOString()
+        });
+
+        // Cuenta creada: se redirige de inmediato a una página propia con el aviso y un
+        // botón al login. La marca hace que, si la página se recarga antes de salir,
+        // igual termine en la página de éxito.
+        sessionStorage.setItem(CLAVE_REGISTRO_EXITOSO, String(Date.now()));
+        window.location.replace(PAGINA_EXITO);
+    } catch (error) {
+        console.error('Error al registrar el usuario:', error);
+        const mensaje = error.message.includes('Web Crypto')
+            ? error.message
+            : 'No fue posible conectarnos con el servidor. Verifica que JSON Server esté activo e inténtalo de nuevo.';
+        avisar('error', 'No pudimos crear tu cuenta', mensaje);
+    } finally {
+        if (botonSubmit) {
+            botonSubmit.disabled = false;
+            botonSubmit.textContent = textoBoton;
+        }
+    }
+});
     window.location.href = form.getAttribute('action');
 });

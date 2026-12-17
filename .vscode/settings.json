@@ -1,0 +1,11 @@
+{
+    // Live Server recarga la página cada vez que cambia un archivo del proyecto,
+    // y json-server reescribe db.json en cada registro, depósito, etc.
+    // Sin esto, la página se recarga sola y el aviso "¡Cuenta creada!" desaparece.
+    "liveServer.settings.ignoreFiles": [
+        "**/.vscode/**",
+        "**/node_modules/**",
+        "db.json",
+        "**/db.json"
+    ]
+}

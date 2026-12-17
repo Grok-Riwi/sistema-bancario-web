@@ -1,85 +1,1538 @@
-@import "tailwindcss";
+/* ==========================================================================
+   NOVA FINANCE - HOJA DE ESTILOS
+   Diseño inspirado en Nu: morado intenso, blanco, negro, formas muy
+   redondeadas y movimiento suave.
 
-@theme {
-    --color-primary: #6c35de;
-    --color-primary-dark: #5123b8;
-    --color-primary-light: #f2edff;
-    --color-background: #f8f7fb;
-    --color-text-main: #211b2e;
-    --color-text-muted: #85808f;
+   IMPORTANTE: este archivo solo contiene estilos. No necesita cambios en
+   el HTML ni en el JavaScript.
+
+   Para cambiar el morado de TODA la página, edita las variables de abajo.
+   ========================================================================== */
+
+/* ==========================================================================
+   TIPOGRAFÍA
+   Nu usa "Nu Sans" (propietaria, no se puede descargar) y antes "Graphik".
+   Figtree es una fuente gratuita de Google Fonts, redondeada y amigable,
+   y es la más parecida. Para cambiarla, edita --nu-font (y esta línea).
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+    --nu-purple: #820ad1;
+    --nu-purple-light: #b14df5;
+    --nu-purple-dark: #6a0aae;
+    --nu-purple-deep: #3b0764;
+    --nu-purple-50: #f6ecfd;
+    --nu-purple-100: #ead5f8;
+    --nu-bg: #f5f3f7;
+    --nu-ink: #141414;
+    --nu-ink-soft: #4a4455;
+    --nu-muted: #6f6879;
+    --nu-line: #ece6f1;
+    --nu-green: #0f9d58;
+    --nu-red: #e5384f;
+    --nu-font: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --nu-radius: 24px;
+    --nu-ease: cubic-bezier(.22, .61, .36, 1);
+    --nu-shadow-sm: 0 1px 2px rgba(60, 10, 100, .05), 0 8px 24px rgba(60, 10, 100, .05);
+    --nu-shadow-md: 0 14px 34px rgba(60, 10, 100, .13);
 }
+
+/* ==========================================================================
+   1. BASE
+   ========================================================================== */
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scrollbar-color: var(--nu-purple-100) transparent;
+}
+
 body {
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-    background-color: #f8f7fb;
-    color: #211b2e;
+    font-family: var(--nu-font);
+    color: var(--nu-ink);
+    background-color: var(--nu-bg);
+    background-image:
+        radial-gradient(900px 520px at 100% -8%, rgba(130, 10, 209, .11), transparent 60%),
+        radial-gradient(760px 520px at -8% 108%, rgba(177, 77, 245, .12), transparent 60%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    color: #fff;
+    background: var(--nu-purple);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    border: 2px solid var(--nu-bg);
+    border-radius: 999px;
+    background: var(--nu-purple-100);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--nu-purple-light);
 }
 
 button,
 a,
-input {
+input,
+select {
     transition: all .2s ease;
 }
 
+h1,
+h2,
+h3 {
+    letter-spacing: -.02em;
+}
+
+.text-primary {
+    color: var(--nu-purple);
+}
+
+.hover\:text-primary:hover {
+    color: var(--nu-purple);
+}
+
+[id^="error-"]:empty {
+    display: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--nu-purple);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   2. ANIMACIONES (definiciones)
+   ========================================================================== */
+
+@keyframes nu-aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes nu-escalar {
+    from {
+        opacity: 0;
+        transform: scale(.96) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes nu-flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes nu-deriva {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(-24px, 18px) scale(1.08);
+    }
+}
+
+@keyframes nu-brillo {
+    0% {
+        transform: translateX(-130%) skewX(-18deg);
+    }
+    55%, 100% {
+        transform: translateX(260%) skewX(-18deg);
+    }
+}
+
+@keyframes nu-pulso {
+    0% {
+        box-shadow: 0 0 0 0 rgba(229, 56, 79, .55);
+    }
+    70%, 100% {
+        box-shadow: 0 0 0 9px rgba(229, 56, 79, 0);
+    }
+}
+
+@keyframes nu-sacudir {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+}
+
+@keyframes nu-gradiente {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* ==========================================================================
+   3. ENTRADA DE LA PÁGINA
+   ========================================================================== */
+
+main > header,
+main > section,
+main > footer,
+.space-y-5 > .card,
+.account-card,
+#lista-movimientos article,
+#beneficios .card {
+    animation: nu-aparecer .6s var(--nu-ease) both;
+}
+
+body > main.grid {
+    animation: nu-escalar .7s var(--nu-ease) both;
+}
+
+main > section:nth-of-type(2) { animation-delay: .08s; }
+main > section:nth-of-type(3) { animation-delay: .16s; }
+main > section:nth-of-type(4) { animation-delay: .24s; }
+
+.space-y-5 > .card:nth-child(2) { animation-delay: .1s; }
+
+.account-card:nth-child(3n+2) { animation-delay: .1s; }
+.account-card:nth-child(3n+3) { animation-delay: .2s; }
+
+#lista-movimientos article:nth-child(1) { animation-delay: .05s; }
+#lista-movimientos article:nth-child(2) { animation-delay: .12s; }
+#lista-movimientos article:nth-child(3) { animation-delay: .19s; }
+#lista-movimientos article:nth-child(4) { animation-delay: .26s; }
+#lista-movimientos article:nth-child(5) { animation-delay: .33s; }
+
+#beneficios .card:nth-child(2) { animation-delay: .1s; }
+#beneficios .card:nth-child(3) { animation-delay: .2s; }
+
+/* En navegadores que lo soportan, lo que está más abajo aparece al hacer scroll */
+@supports (animation-timeline: view()) {
+    #beneficios .card,
+    main > section#seguridad > div {
+        animation: nu-aparecer linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+        animation-delay: 0s;
+    }
+}
+
+/* ==========================================================================
+   4. BOTONES Y ENLACES
+   ========================================================================== */
+
 .btn-primary {
-    background: #6c35de;
-    color: white;
-    padding: 13px 22px;
-    border-radius: 12px;
-    font-weight: 600;
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     justify-content: center;
     align-items: center;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--nu-purple-light) -40%, var(--nu-purple) 45%, var(--nu-purple-dark) 120%);
+    box-shadow: 0 8px 20px rgba(130, 10, 209, .25);
+    transition: transform .15s var(--nu-ease), box-shadow .25s ease, filter .2s ease;
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+    transform: translateX(-130%) skewX(-18deg);
+    pointer-events: none;
 }
 
 .btn-primary:hover {
-    background: #5123b8;
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+    box-shadow: 0 14px 28px rgba(130, 10, 209, .35);
+}
+
+.btn-primary:hover::after {
+    transition: transform .7s var(--nu-ease);
+    transform: translateX(130%) skewX(-18deg);
+}
+
+.btn-primary:active {
+    transform: scale(.97);
+    box-shadow: 0 4px 10px rgba(130, 10, 209, .25);
+}
+
+.btn-primary:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Botón secundario ("Limpiar") */
+button[type="reset"] {
+    border: 1.5px solid var(--nu-purple-100) !important;
+    border-radius: 999px !important;
+    color: var(--nu-purple);
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button[type="reset"]:hover {
+    border-color: var(--nu-purple) !important;
+    background: var(--nu-purple-50);
+    transform: translateY(-2px);
+}
+
+button[type="reset"]:active {
+    transform: scale(.97);
+}
+
+/* Enlaces con borde (ej. "Crear una cuenta", "Ya tengo una cuenta") */
+body a.border.border-gray-200.rounded-xl {
+    border-width: 1.5px;
+    border-color: var(--nu-purple-100);
+    border-radius: 999px;
+    color: var(--nu-purple);
+    font-weight: 700;
+}
+
+body a.border.border-gray-200.rounded-xl:hover {
+    border-color: var(--nu-purple);
+    background: var(--nu-purple-50);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   5. FORMULARIOS
+   ========================================================================== */
+
+label {
+    color: var(--nu-ink-soft);
+    letter-spacing: .005em;
 }
 
 .input-field {
     width: 100%;
-    padding: 14px 16px;
-    border: 1px solid #e7e3ed;
-    border-radius: 12px;
+    padding: 15px 18px;
+    border: 1.5px solid var(--nu-line);
+    border-radius: 16px;
     outline: none;
-    background: white;
+    color: var(--nu-ink);
+    background-color: #fbf9fd;
+    transition: border-color .2s ease, box-shadow .25s ease, background-color .2s ease, transform .2s var(--nu-ease);
+}
+
+.input-field::placeholder {
+    color: #a99fb6;
+}
+
+.input-field:hover {
+    border-color: var(--nu-purple-100);
 }
 
 .input-field:focus {
-    border-color: #6c35de;
-    box-shadow: 0 0 0 3px rgba(108, 53, 222, .10);
+    transform: translateY(-1px);
+    border-color: var(--nu-purple);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(130, 10, 209, .14);
 }
+
+.input-field:user-invalid {
+    border-color: var(--nu-red);
+    background-color: #fff8f9;
+}
+
+.input-field:user-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(229, 56, 79, .14);
+}
+
+/* Flecha propia para los desplegables */
+select.input-field {
+    padding-right: 46px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23820ad1' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--nu-purple);
+}
+
+/* Mensajes de error: aparecen con una pequeña sacudida */
+[id^="error-"]:not(:empty) {
+    margin-top: 6px;
+    color: var(--nu-red);
+    font-size: .8125rem;
+    font-weight: 600;
+    animation: nu-sacudir .4s ease both;
+}
+
+/* Mensaje del depósito (éxito / error) */
+#deposito-mensaje:not(.hidden) {
+    border-radius: 16px;
+    font-weight: 600;
+    animation: nu-aparecer .4s var(--nu-ease) both;
+}
+
+/* Cuadro de "Información importante" */
+body main form .bg-purple-50 {
+    border-left: 5px solid var(--nu-purple);
+    border-radius: 16px;
+}
+
+/* ==========================================================================
+   6. TARJETAS GENERALES
+   ========================================================================== */
 
 .card {
-    background: white;
-    border: 1px solid #efedf3;
-    border-radius: 20px;
-    padding: 24px;
+    position: relative;
+    padding: 28px;
+    border: 1px solid var(--nu-line);
+    border-radius: var(--nu-radius);
+    background: #fff;
+    box-shadow: var(--nu-shadow-sm);
+    transition: transform .3s var(--nu-ease), box-shadow .3s var(--nu-ease), border-color .3s var(--nu-ease);
 }
 
-.sidebar-link {
+/* Solo las tarjetas "de lectura" se elevan; los formularios se quedan quietos */
+.space-y-5 > .card:hover,
+#beneficios .card:hover {
+    transform: translateY(-5px);
+    border-color: var(--nu-purple-100);
+    box-shadow: var(--nu-shadow-md);
+}
+
+#transferencias .card:hover,
+#depositos .card:hover {
+    border-color: var(--nu-purple-100);
+    box-shadow: 0 12px 30px rgba(60, 10, 100, .08);
+}
+
+/* Tarjetas de ingresos / gastos con franja de color */
+.space-y-5 > .card {
+    overflow: hidden;
+}
+
+.space-y-5 > .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 6px;
+}
+
+.space-y-5 > .card:nth-child(1)::before {
+    background: linear-gradient(180deg, #34d27b, var(--nu-green));
+}
+
+.space-y-5 > .card:nth-child(2)::before {
+    background: linear-gradient(180deg, #ff7a8a, var(--nu-red));
+}
+
+.space-y-5 > .card h3 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.space-y-5 > .card .bg-green-100 {
+    border-radius: 16px;
+    color: var(--nu-green);
+    background: linear-gradient(135deg, #dcf8e8, #b9efd0);
+}
+
+.space-y-5 > .card .bg-red-100 {
+    border-radius: 16px;
+    color: var(--nu-red);
+    background: linear-gradient(135deg, #ffe4e8, #ffc9d1);
+}
+
+/* Títulos de sección con barra de acento */
+main h2.text-xl {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 13px 15px;
-    border-radius: 12px;
-    color: #777181;
-    font-size: 14px;
-    font-weight: 500;
+    font-weight: 800;
 }
 
-.sidebar-link:hover,
-.sidebar-link.active {
-    background: #f2edff;
-    color: #6c35de;
+main h2.text-xl::before {
+    content: "";
+    width: 6px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--nu-purple-light), var(--nu-purple));
 }
+
+main a.text-primary.font-semibold {
+    font-weight: 700;
+}
+
+main a.text-primary.font-semibold:hover {
+    letter-spacing: .01em;
+    color: var(--nu-purple-dark);
+}
+
+/* ==========================================================================
+   7. TARJETA MORADA PRINCIPAL (saldo / panel lateral del login y registro /
+      tarjeta de la landing)
+   ========================================================================== */
+
+body main .bg-gradient-to-br {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    background-image:
+        radial-gradient(circle at 88% 0%, rgba(255, 255, 255, .20), transparent 42%),
+        radial-gradient(circle at 0% 100%, rgba(255, 255, 255, .10), transparent 40%),
+        linear-gradient(135deg, #9a24ec 0%, var(--nu-purple) 45%, #5a059e 100%);
+    background-color: var(--nu-purple);
+    background-size: 100% 100%, 100% 100%, 160% 160%;
+    animation: nu-gradiente 14s ease-in-out infinite;
+}
+
+/* Círculos decorativos que se mueven despacio */
+body main .bg-gradient-to-br::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -90px;
+    right: -70px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .09);
+    animation: nu-deriva 11s ease-in-out infinite;
+}
+
+/* Destello que cruza la tarjeta de vez en cuando */
+body main .bg-gradient-to-br::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 36%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .16), transparent);
+    animation: nu-brillo 7s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+body main .text-purple-200 {
+    color: rgba(255, 255, 255, .78);
+}
+
+body main .bg-gradient-to-br .bg-white\/10 {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* Monto del saldo consolidado */
+body #saldo-total {
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 6px 24px rgba(40, 0, 70, .28);
+}
+
+/* Botones dentro de la tarjeta del saldo */
+#btn-acceso-rapido-transferencias,
+#btn-acceso-rapido-depositos,
+main section .bg-gradient-to-br a[href="#cuentas"] {
+    border: 1.5px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+#btn-acceso-rapido-transferencias {
+    border-color: #fff;
+    color: var(--nu-purple);
+    background-color: #fff;
+    box-shadow: 0 10px 24px rgba(40, 0, 70, .25);
+}
+
+#btn-acceso-rapido-transferencias:hover {
+    transform: translateY(-3px);
+    background-color: var(--nu-purple-50);
+}
+
+#btn-acceso-rapido-depositos:hover,
+main section .bg-gradient-to-br a[href="#cuentas"]:hover {
+    transform: translateY(-3px);
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, .22);
+}
+
+/* La tarjeta de la landing flota suavemente */
+body main .relative > .bg-gradient-to-br {
+    animation: nu-gradiente 14s ease-in-out infinite, nu-flotar 6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   8. MENÚ LATERAL (dashboard)
+   ========================================================================== */
+
+aside {
+    border-right: 1px solid var(--nu-line);
+    background: rgba(255, 255, 255, .85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+@media (min-width: 768px) {
+    aside {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        height: 100vh;
+        overflow-y: auto;
+    }
+}
+
+aside > a:first-child {
+    background: linear-gradient(120deg, var(--nu-purple) 20%, var(--nu-purple-light));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -.05em;
+}
+
+aside p.uppercase {
+    letter-spacing: .12em;
+    color: #a59db0;
+}
+
+.sidebar-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    color: var(--nu-muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color .2s ease, color .2s ease, transform .25s var(--nu-ease), box-shadow .25s ease;
+}
+
+.sidebar-link > span:first-child {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--nu-bg);
+    transition: background-color .2s ease, transform .3s var(--nu-ease);
+}
+
+.sidebar-link:hover {
+    transform: translateX(5px);
+    color: var(--nu-purple);
+    background: var(--nu-purple-50);
+}
+
+.sidebar-link:hover > span:first-child {
+    background: #fff;
+    transform: scale(1.12) rotate(-6deg);
+}
+
+.sidebar-link.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--nu-purple-light) -30%, var(--nu-purple) 60%);
+    box-shadow: 0 10px 22px rgba(130, 10, 209, .3);
+}
+
+.sidebar-link.active > span:first-child {
+    color: #fff;
+    background: rgba(255, 255, 255, .2);
+}
+
+#btn-logout:hover {
+    color: var(--nu-red);
+    background: #fff1f3;
+}
+
+#btn-logout:hover > span:first-child {
+    background: #fff;
+}
+
+/* Cuadro de ayuda */
+aside .bg-purple-50 {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--nu-purple-100);
+    border-radius: 20px;
+    background: linear-gradient(145deg, var(--nu-purple-50), #fff);
+}
+
+aside .bg-purple-50::after {
+    content: "";
+    position: absolute;
+    right: -26px;
+    bottom: -26px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(130, 10, 209, .09);
+}
+
+/* ==========================================================================
+   9. ENCABEZADO DEL DASHBOARD
+   ========================================================================== */
+
+#fecha-actual {
+    color: var(--nu-purple);
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+#saludo-usuario {
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+}
+
+main > header button[aria-label="Notificaciones"] {
+    border-radius: 16px;
+    border: 1px solid var(--nu-line);
+    color: var(--nu-purple);
+    cursor: pointer;
+    box-shadow: var(--nu-shadow-sm);
+}
+
+main > header button[aria-label="Notificaciones"]:hover {
+    transform: translateY(-2px) rotate(-8deg);
+    border-color: var(--nu-purple-100);
+    background: var(--nu-purple-50);
+}
+
+/* Puntito rojo que late */
+main > header button .bg-red-500 {
+    animation: nu-pulso 2s ease-out infinite;
+}
+
+/* Avatar con las iniciales */
+main > header .rounded-full.bg-purple-100 {
+    color: #fff;
+    background: linear-gradient(135deg, var(--nu-purple-light), var(--nu-purple));
+    box-shadow: 0 8px 18px rgba(130, 10, 209, .3), 0 0 0 3px #fff, 0 0 0 5px var(--nu-purple-100);
+}
+
+/* ==========================================================================
+   10. TARJETAS DE CUENTA (se alternan: morada, negra y blanca)
+   ========================================================================== */
+
+.account-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--nu-line);
+    border-radius: var(--nu-radius);
+    background: #fff;
+    box-shadow: var(--nu-shadow-sm);
+    transition: transform .3s var(--nu-ease), box-shadow .3s var(--nu-ease);
+}
+
+.account-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -60px;
+    right: -50px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(130, 10, 209, .07);
+    transition: transform .6s var(--nu-ease);
+}
+
+.account-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: -70px;
+    left: -40px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(130, 10, 209, .05);
+}
+
+.account-card:hover {
+    transform: translateY(-6px) rotate(-.4deg);
+    box-shadow: 0 20px 40px rgba(60, 10, 100, .18);
+}
+
+.account-card:hover::before {
+    transform: scale(1.35) translate(-10px, 10px);
+}
+
+.account-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.account-card__eyebrow {
+    color: var(--nu-muted);
+    font-size: .8125rem;
+    font-weight: 600;
+}
+
+.account-card__type {
+    margin-top: 6px;
+    color: var(--nu-ink);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.account-card__icon {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    transition: transform .35s var(--nu-ease);
+}
+
+.account-card:hover .account-card__icon {
+    transform: rotate(-10deg) scale(1.1);
+}
+
+.account-card__icon--primary {
+    color: var(--nu-purple);
+    background: var(--nu-purple-50);
+}
+
+.account-card__icon--green {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.account-card__icon--orange {
+    color: #c2410c;
+    background: #ffedd5;
+}
+
+.account-card__label {
+    margin-top: 26px;
+    color: var(--nu-muted);
+    font-size: .8125rem;
+}
+
+.account-card__balance {
+    margin-top: 6px;
+    color: var(--nu-ink);
+    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.account-card__balance span {
+    color: var(--nu-muted);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+.account-card__number {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--nu-purple-100);
+    color: var(--nu-muted);
+    font-size: .75rem;
+}
+
+.account-card__number strong {
+    color: var(--nu-ink-soft);
+    font-size: .875rem;
+    letter-spacing: .1em;
+}
+
+/* Variante 1: morada */
+
+#lista-cuentas .account-card:nth-child(3n+1) {
+    border-color: transparent;
+    background: linear-gradient(145deg, #9d28f0 0%, var(--nu-purple) 55%, #57059a 100%);
+}
+
+/* Variante 2: negra */
+#lista-cuentas .account-card:nth-child(3n+2) {
+    border-color: transparent;
+    background: linear-gradient(145deg, #34283f 0%, #1a1420 55%, #0b0810 100%);
+}
+
+#lista-cuentas .account-card:nth-child(3n+1)::before,
+#lista-cuentas .account-card:nth-child(3n+2)::before {
+    background: rgba(255, 255, 255, .09);
+}
+
+#lista-cuentas .account-card:nth-child(3n+1)::after,
+#lista-cuentas .account-card:nth-child(3n+2)::after {
+    background: rgba(255, 255, 255, .06);
+}
+
+/* Textos claros sobre las variantes oscuras */
+#lista-cuentas .account-card:nth-child(3n+1) .account-card__eyebrow,
+#lista-cuentas .account-card:nth-child(3n+1) .account-card__label,
+#lista-cuentas .account-card:nth-child(3n+1) .account-card__number,
+#lista-cuentas .account-card:nth-child(3n+1) .account-card__balance span,
+#lista-cuentas .account-card:nth-child(3n+2) .account-card__eyebrow,
+#lista-cuentas .account-card:nth-child(3n+2) .account-card__label,
+#lista-cuentas .account-card:nth-child(3n+2) .account-card__number,
+#lista-cuentas .account-card:nth-child(3n+2) .account-card__balance span {
+    color: rgba(255, 255, 255, .72);
+}
+
+#lista-cuentas .account-card:nth-child(3n+1) .account-card__type,
+#lista-cuentas .account-card:nth-child(3n+1) .account-card__balance,
+#lista-cuentas .account-card:nth-child(3n+1) .account-card__number strong,
+#lista-cuentas .account-card:nth-child(3n+2) .account-card__type,
+#lista-cuentas .account-card:nth-child(3n+2) .account-card__balance,
+#lista-cuentas .account-card:nth-child(3n+2) .account-card__number strong {
+    color: #fff;
+}
+
+#lista-cuentas .account-card:nth-child(3n+1) .account-card__number,
+#lista-cuentas .account-card:nth-child(3n+2) .account-card__number {
+    border-top-color: rgba(255, 255, 255, .22);
+}
+
+#lista-cuentas .account-card:nth-child(3n+1) .account-card__icon,
+#lista-cuentas .account-card:nth-child(3n+2) .account-card__icon {
+    color: #fff;
+    background: rgba(255, 255, 255, .17);
+}
+
+/* ==========================================================================
+   11. ÚLTIMOS MOVIMIENTOS
+   ========================================================================== */
+
+#movimientos {
+    border: 1px solid var(--nu-line);
+    border-radius: var(--nu-radius);
+    padding: 30px;
+    box-shadow: var(--nu-shadow-sm);
+}
+
+#lista-movimientos article {
+    justify-content: flex-start;
+    margin: 0 -14px;
+    padding: 16px 14px;
+    border-bottom-color: var(--nu-line);
+    border-radius: 18px;
+    transition: background-color .2s ease, transform .25s var(--nu-ease);
+}
+
+#lista-movimientos article:last-child {
+    border-bottom-color: transparent;
+}
+
+#lista-movimientos article:hover {
+    transform: translateX(6px);
+    background: var(--nu-purple-50);
+    border-bottom-color: transparent;
+}
+
+#lista-movimientos article > .text-right {
+    margin-left: auto;
+}
+
+/* Icono redondo según sea ingreso o egreso */
+#lista-movimientos article::before {
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 800;
+    transition: transform .3s var(--nu-ease);
+}
+
+#lista-movimientos article:has(p.text-green-600)::before {
+    content: "↙";
+    color: var(--nu-green);
+    background: linear-gradient(135deg, #dcf8e8, #b9efd0);
+}
+
+#lista-movimientos article:has(p.text-red-600)::before {
+    content: "↗";
+    color: var(--nu-red);
+    background: linear-gradient(135deg, #ffe4e8, #ffc9d1);
+}
+
+#lista-movimientos article:hover::before {
+    transform: scale(1.12) rotate(-8deg);
+}
+
+#lista-movimientos article h3 {
+    font-weight: 700;
+    color: var(--nu-ink);
+}
+
+/* "Ingreso" / "Egreso" como etiqueta */
+#lista-movimientos article span.text-green-600,
+#lista-movimientos article span.text-red-600 {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: .6875rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+#lista-movimientos article span.text-green-600 {
+    background: #e3f8ec;
+}
+
+#lista-movimientos article span.text-red-600 {
+    background: #ffe9ec;
+}
+
+#lista-movimientos article p.font-bold {
+    margin-top: 4px;
+    font-size: 1.1rem;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   12. LOGIN Y REGISTRO
+   ========================================================================== */
+
+body > main.grid {
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 32px;
+    box-shadow: 0 30px 70px rgba(60, 10, 100, .18);
+}
+
+body > main.grid > section.bg-gradient-to-br h1 {
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
+body > main.grid > section:first-child > a:first-child {
+    letter-spacing: -.05em;
+}
+
+/* ==========================================================================
+   13. PÁGINA DE INICIO (landing)
+   ========================================================================== */
+
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--nu-line);
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+body > header nav > a:first-child {
+    letter-spacing: -.05em;
+}
+
+body > header nav .hidden a {
+    position: relative;
+}
+
+body > header nav .hidden a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--nu-purple);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s var(--nu-ease);
+}
+
+body > header nav .hidden a:hover::after {
+    transform: scaleX(1);
+}
+
+body main h1 .text-primary {
+    background: linear-gradient(90deg, var(--nu-purple), var(--nu-purple-light), var(--nu-purple));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: nu-gradiente 6s ease-in-out infinite;
+}
+
+main span.bg-purple-100.rounded-full {
+    border: 1px solid var(--nu-purple-100);
+    letter-spacing: .08em;
+}
+
+/* Brillo difuso detrás de la tarjeta */
+main .blur-3xl {
+    background: radial-gradient(circle, rgba(177, 77, 245, .6), rgba(130, 10, 209, .25));
+    animation: nu-deriva 9s ease-in-out infinite;
+}
+
+/* Beneficios */
+#beneficios {
+    background:
+        radial-gradient(600px 300px at 50% 0%, rgba(130, 10, 209, .06), transparent 70%),
+        #fff;
+}
+
+#beneficios .card > div:first-child {
+    color: #fff;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--nu-purple-light), var(--nu-purple));
+    box-shadow: 0 10px 22px rgba(130, 10, 209, .3);
+    transition: transform .4s var(--nu-ease);
+}
+
+#beneficios .card:hover > div:first-child {
+    transform: rotate(-8deg) scale(1.12);
+}
+
+/* Llamado a la acción final */
+main > section#seguridad > .bg-purple-50 {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    border-radius: 36px;
+    background: linear-gradient(135deg, #9d28f0, var(--nu-purple) 50%, #4f0488);
+    box-shadow: 0 30px 60px rgba(130, 10, 209, .3);
+}
+
+main > section#seguridad > .bg-purple-50::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -120px;
+    right: -80px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .1);
+    animation: nu-deriva 12s ease-in-out infinite;
+}
+
+main > section#seguridad > .bg-purple-50 p {
+    color: rgba(255, 255, 255, .82);
+}
+
+main > section#seguridad > .bg-purple-50 .btn-primary {
+    color: var(--nu-purple);
+    background: #fff;
+    box-shadow: 0 12px 26px rgba(40, 0, 70, .3);
+}
+
+body > footer {
+    border-top: 1px solid var(--nu-line);
+}
+
+/* ==========================================================================
+   14. AJUSTES DE COLOR SOBRE CLASES DE TAILWIND YA USADAS
+       (con más especificidad para ganarle al CDN de Tailwind)
+   ========================================================================== */
+
+body .bg-purple-50 {
+    background-color: var(--nu-purple-50);
+}
+
+body .bg-purple-100 {
+    background-color: var(--nu-purple-100);
+}
+
+body .border-purple-100 {
+    border-color: var(--nu-purple-100);
+}
+
+/* ==========================================================================
+   15. RESPONSIVE
+   ========================================================================== */
 
 @media (max-width: 768px) {
-    .mobile-full {
-        width: 100%;
+    .card {
+        padding: 22px;
+    }
+
+    #movimientos {
+        padding: 22px;
+    }
+
+    aside {
+        border-right: 0;
+        border-bottom: 1px solid var(--nu-line);
+    }
+}
+
+@media (max-width: 480px) {
+    .account-card {
+        padding: 22px;
+    }
+
+    #lista-movimientos article {
+        margin: 0 -8px;
+        padding: 14px 8px;
+        gap: 10px;
+    }
+
+    #lista-movimientos article::before {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ==========================================================================
+   15B. LOOK TIPO NU
+        - Dashboard: franja morada arriba (saludo + saldo) y tarjetas blancas
+        - Landing: portada morada a todo el ancho
+        - Movimiento extra: barra de progreso, campana, tarjetas en 3D
+   ========================================================================== */
+
+html {
+    overflow-x: clip;
+}
+
+/* ---------- Dashboard: franja morada superior ---------- */
+
+body main > header.flex {
+    margin: -20px -20px 0;
+    padding: 30px 20px 10px;
+    color: #fff;
+    background: var(--nu-purple);
+}
+
+body main > header + section.grid {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 -20px 36px;
+    padding: 12px 20px 48px;
+    border-radius: 0 0 40px 40px;
+    background: var(--nu-purple);
+}
+
+@media (min-width: 768px) {
+    body main > header.flex {
+        margin: -40px -40px 0;
+        padding: 38px 40px 10px;
+    }
+
+    body main > header + section.grid {
+        margin: 0 -40px 40px;
+        padding: 12px 40px 56px;
+        border-radius: 0 0 48px 48px;
+    }
+}
+
+/* Círculos decorativos de la franja */
+body main > header + section.grid::before,
+body main > header + section.grid::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+body main > header + section.grid::before {
+    top: -150px;
+    right: -90px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .20), rgba(255, 255, 255, .04));
+    animation: nu-deriva 13s ease-in-out infinite;
+}
+
+body main > header + section.grid::after {
+    bottom: -170px;
+    left: 18%;
+    width: 340px;
+    height: 340px;
+    background: rgba(255, 255, 255, .07);
+    animation: nu-deriva 16s ease-in-out infinite reverse;
+}
+
+body main > header + section.grid > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Textos del encabezado sobre el morado */
+body main > header #fecha-actual {
+    color: rgba(255, 255, 255, .82);
+}
+
+body main > header #saludo-usuario {
+    color: #fff;
+}
+
+body main > header .text-gray-500,
+body main > header .text-gray-400 {
+    color: rgba(255, 255, 255, .78);
+}
+
+body main > header #nombre-usuario {
+    color: #fff;
+}
+
+body main > header button[aria-label="Notificaciones"] {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .3);
+    background: rgba(255, 255, 255, .16);
+    box-shadow: none;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: nu-campana 7s ease-in-out 2.5s infinite;
+}
+
+body main > header button[aria-label="Notificaciones"]:hover {
+    border-color: rgba(255, 255, 255, .6);
+    background: rgba(255, 255, 255, .28);
+}
+
+body main > header button .bg-red-500 {
+    border: 2px solid var(--nu-purple);
+}
+
+body main > header .rounded-full.bg-purple-100 {
+    color: var(--nu-purple);
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(40, 0, 70, .3), 0 0 0 4px rgba(255, 255, 255, .28);
+}
+
+/* La tarjeta del saldo se funde con la franja: sin caja, solo el contenido */
+body main > header + section.grid .bg-gradient-to-br {
+    padding: 6px 0 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    animation: none;
+}
+
+body main > header + section.grid .bg-gradient-to-br::before,
+body main > header + section.grid .bg-gradient-to-br::after {
+    display: none;
+}
+
+body main > header + section.grid #saldo-total {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    animation: nu-aparecer .9s var(--nu-ease) .25s both;
+}
+
+/* Las tarjetas blancas sobre el morado */
+body main > header + section.grid .space-y-5 > .card {
+    border-color: transparent;
+    box-shadow: 0 20px 44px rgba(40, 0, 70, .28);
+}
+
+/* ---------- Landing: portada morada a todo el ancho ---------- */
+
+body > main:not(.grid) > section:first-child {
+    position: relative;
+    isolation: isolate;
+}
+
+body > main:not(.grid) > section:first-child::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    border-radius: 0 0 56px 56px;
+    background:
+        radial-gradient(700px 420px at 85% 10%, rgba(255, 255, 255, .16), transparent 60%),
+        radial-gradient(600px 400px at 0% 100%, rgba(255, 255, 255, .09), transparent 60%),
+        linear-gradient(135deg, #9a24ec 0%, var(--nu-purple) 50%, #5a059e 100%);
+}
+
+body > main:not(.grid) > section:first-child h1 {
+    color: #fff;
+}
+
+body > main:not(.grid) > section:first-child h1 .text-primary {
+    background: linear-gradient(90deg, #fff, #f0cfff, #fff);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body > main:not(.grid) > section:first-child p.text-gray-500 {
+    color: rgba(255, 255, 255, .86);
+}
+
+body > main:not(.grid) > section:first-child span.bg-purple-100.rounded-full {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .35);
+    background: rgba(255, 255, 255, .16);
+}
+
+body > main:not(.grid) > section:first-child .btn-primary {
+    color: var(--nu-purple);
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(40, 0, 70, .3);
+}
+
+body > main:not(.grid) > section:first-child a.border.border-gray-200.rounded-xl {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .55);
+    background: transparent;
+}
+
+body > main:not(.grid) > section:first-child a.border.border-gray-200.rounded-xl:hover {
+    color: #fff;
+    border-color: #fff;
+    background: rgba(255, 255, 255, .16);
+}
+
+/* Sobre el morado, la tarjeta de la landing pasa a negro (como las tarjetas Nu) */
+body > main:not(.grid) > section:first-child .relative > .bg-gradient-to-br {
+    background-image:
+        radial-gradient(circle at 90% 0%, rgba(177, 77, 245, .45), transparent 45%),
+        linear-gradient(145deg, #34283f 0%, #1a1420 55%, #0b0810 100%);
+    background-color: #141414;
+    box-shadow: 0 40px 80px rgba(30, 0, 55, .55);
+}
+
+body > main:not(.grid) > section:first-child .blur-3xl {
+    background: radial-gradient(circle, rgba(255, 255, 255, .4), rgba(255, 255, 255, .05));
+}
+
+/* ---------- Movimiento extra ---------- */
+
+@keyframes nu-campana {
+    0%, 84%, 100% { rotate: 0deg; }
+    86% { rotate: 16deg; }
+    89% { rotate: -14deg; }
+    92% { rotate: 9deg; }
+    95% { rotate: -5deg; }
+}
+
+@keyframes nu-progreso {
+    to { transform: scaleX(1); }
+}
+
+/* Barra de progreso de lectura arriba de la página */
+@supports (animation-timeline: scroll()) {
+    body::before {
+        content: "";
+        position: fixed;
+        z-index: 100;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        pointer-events: none;
+        background: linear-gradient(90deg, #d79bff, var(--nu-purple-light), #fff);
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: nu-progreso linear both;
+        animation-timeline: scroll(root block);
+    }
+}
+
+/* Tarjetas de cuenta con inclinación 3D */
+#lista-cuentas {
+    perspective: 1100px;
+}
+
+#lista-cuentas .account-card:hover {
+    transform: translateY(-8px) rotateX(4deg) rotateY(-5deg);
+}
+
+/* Íconos de accesos rápidos: la flecha "se escapa" al pasar el mouse */
+#btn-acceso-rapido-transferencias:hover,
+#btn-acceso-rapido-depositos:hover {
+    letter-spacing: .02em;
+}
+
+/* Logo con pequeño giro */
+aside > a:first-child:hover,
+body > header nav > a:first-child:hover {
+    display: inline-block;
+    transform: scale(1.06) rotate(-2deg);
+}
+
+/* ==========================================================================
+   16. ACCESIBILIDAD: sin animaciones si el sistema lo pide
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 }
